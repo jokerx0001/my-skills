@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -153,6 +153,163 @@ describe('packaged WorkBuddy Agent', () => {
       expect(existsSync(join(project, '.shared', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
         true
       );
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+  it('lists a project Skill for WorkBuddy and supports Agent filtering', () => {
+    const project = mkdtempSync(join(tmpdir(), 'workbuddy-list-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'workbuddy-list-home-'));
+    const source = createSkillSource();
+    try {
+      const added = runCli(
+        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(added.exitCode).toBe(0);
+
+      const listed = runCli(
+        ['list', '--json', '--agent', 'workbuddy'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(listed.exitCode).toBe(0);
+      expect(JSON.parse(listed.stdout)).toContainEqual(
+        expect.objectContaining({
+          name: 'workbuddy-test',
+          agentIds: ['workbuddy'],
+          agents: ['WorkBuddy'],
+        })
+      );
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+
+  it('removes a project WorkBuddy Skill, target directory, and lock entry', () => {
+    const project = mkdtempSync(join(tmpdir(), 'workbuddy-remove-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'workbuddy-remove-home-'));
+    const source = createSkillSource();
+    try {
+      const added = runCli(
+        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(added.exitCode).toBe(0);
+
+      const removed = runCli(
+        ['remove', 'workbuddy-test', '--agent', 'workbuddy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(removed.exitCode).toBe(0);
+      expect(existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test'))).toBe(false);
+      expect(existsSync(join(project, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
+      const lock = JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')) as {
+        skills: Record<string, unknown>;
+      };
+      expect(lock.skills['workbuddy-test']).toBeUndefined();
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+
+  it('removes a global WorkBuddy Skill, target directory, and global lock entry', () => {
+    const project = mkdtempSync(join(tmpdir(), 'workbuddy-remove-global-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'workbuddy-remove-global-home-'));
+    const source = createSkillSource();
+    try {
+      const added = runCli(
+        ['add', source, '--agent', 'workbuddy', '--copy', '--global', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(added.exitCode).toBe(0);
+
+      const removed = runCli(
+        ['remove', 'workbuddy-test', '--agent', 'workbuddy', '--global', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(removed.exitCode).toBe(0);
+      expect(existsSync(join(home, '.workbuddy', 'skills', 'workbuddy-test'))).toBe(false);
+      expect(existsSync(join(home, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
+      const lockPath = join(home, '.local', 'state', 'skills', '.skill-lock.json');
+      const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as {
+        skills: Record<string, unknown>;
+      };
+      expect(lock.skills['workbuddy-test']).toBeUndefined();
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+
+  it('lists and removes a user-configured Agent in project and global scopes', () => {
+    const project = mkdtempSync(join(tmpdir(), 'custom-agent-list-remove-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'custom-agent-list-remove-home-'));
+    const projectSkillDir = join(project, 'private-agent', 'skills');
+    const globalSkillDir = join('~', 'private-agent', 'skills');
+    const configPath = join(home, '.config', 'my-skills', 'agents.json');
+    const source = createSkillSource();
+    try {
+      mkdirSync(join(home, '.config', 'my-skills'), { recursive: true });
+      writeFileSync(
+        configPath,
+        JSON.stringify({
+          'private-agent': {
+            name: 'Private Agent',
+            projectSkillDir,
+            globalSkillDir,
+          },
+        })
+      );
+
+      const env = { HOME: home, USERPROFILE: home };
+      expect(runCli(['add', source, '--agent', 'private-agent', '--copy', '-y'], project, env).exitCode).toBe(0);
+      const listed = runCli(
+        ['list', '--json', '--agent', 'private-agent'],
+        project,
+        env
+      );
+      expect(listed.exitCode).toBe(0);
+      expect(JSON.parse(listed.stdout)).toContainEqual(
+        expect.objectContaining({ agentIds: ['private-agent'], agents: ['Private Agent'] })
+      );
+
+      expect(
+        runCli(['remove', 'workbuddy-test', '--agent', 'private-agent', '-y'], project, env).exitCode
+      ).toBe(0);
+      expect(existsSync(join(projectSkillDir, 'workbuddy-test'))).toBe(false);
+      const projectLock = JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')) as {
+        skills: Record<string, unknown>;
+      };
+      expect(projectLock.skills['workbuddy-test']).toBeUndefined();
+
+      expect(
+        runCli(['add', source, '--agent', 'private-agent', '--copy', '--global', '-y'], project, env).exitCode
+      ).toBe(0);
+      expect(
+        runCli(
+          ['remove', 'workbuddy-test', '--agent', 'private-agent', '--global', '-y'],
+          project,
+          env
+        ).exitCode
+      ).toBe(0);
+      expect(existsSync(join(home, 'private-agent', 'skills', 'workbuddy-test'))).toBe(false);
+      const globalLock = JSON.parse(
+        readFileSync(join(home, '.local', 'state', 'skills', '.skill-lock.json'), 'utf8')
+      ) as { skills: Record<string, unknown> };
+      expect(globalLock.skills['workbuddy-test']).toBeUndefined();
     } finally {
       rmSync(project, { recursive: true, force: true });
       rmSync(home, { recursive: true, force: true });

@@ -45,6 +45,7 @@ import type { AgentType } from '../types.ts';
 import {
   getInstallPath,
   getCanonicalPath,
+  getAgentBaseDir,
   listInstalledSkills,
   getCanonicalSkillsDir,
   isDirEntryOrSymlinkToDir,
@@ -632,7 +633,8 @@ export async function removeInstalledSkills(
 
         // Also clean legacy native dirs of universal agents.
         const globalDir = isGlobal ? agent.globalSkillsDir : undefined;
-        const nativeDir = globalDir ?? join(cwd, agent.skillsDir);
+        const nativeDir =
+          globalDir ?? getAgentBaseDir(agentKey, isGlobal, cwd);
         const pathsToCleanup = new Set([installPath, join(nativeDir, sanitizedName)]);
 
         if (!isGlobal && agent.subagents) {
