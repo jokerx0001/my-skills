@@ -1,6 +1,7 @@
 import { homedir, platform } from 'os';
 import { dirname, join, resolve } from 'path';
 import { existsSync, readFileSync, readdirSync } from 'fs';
+import { fileURLToPath } from 'url';
 import { sanitizeName } from '../skills/sanitize.ts';
 import type { AgentConfig, AgentType } from '../types.ts';
 
@@ -245,7 +246,9 @@ async function stripIgnoredEveFrontmatter(raw: string): Promise<string> {
   return `---\n${frontmatter}\n---\n${content.replace(/^\r?\n/u, '')}`;
 }
 
-const AGENT_SPECS: Record<AgentType, AgentSpec> = {
+type BuiltInAgentType = Exclude<AgentType, 'workbuddy'>;
+
+const BUILTIN_AGENT_SPECS: Record<BuiltInAgentType, AgentSpec> = {
   'aider-desk': {
     displayName: 'AiderDesk',
     skillsDir: '.aider-desk/skills',
@@ -895,6 +898,96 @@ const AGENT_SPECS: Record<AgentType, AgentSpec> = {
   },
 };
 
+/**
+ * The built-in registry is used by library callers. CLI startup opts into the
+ * packaged registry through `configureCliAgents`, keeping configuration reads
+ * out of programmatic API calls.
+ */
+let AGENT_SPECS = { ...BUILTIN_AGENT_SPECS } as Record<AgentType, AgentSpec>;
+let AGENT_IDS = Object.keys(BUILTIN_AGENT_SPECS) as AgentType[];
+const agentCache = new Map<AgentType, AgentConfig>();
+let packagedAgentsLoaded = false;
+
+interface PackagedAgentEntry {
+  name: string;
+  projectSkillDir: string;
+  globalSkillDir: string;
+}
+
+function packagedAgentsPath(): string {
+  const moduleDir = dirname(fileURLToPath(import.meta.url));
+  // Source execution is rooted at src/agents, while packed output is rooted at
+  // dist. Keeping both candidates lets the installed CLI load its own baseline.
+  const candidates = [join(moduleDir, '../../agents.json'), join(moduleDir, '../agents.json')];
+  return candidates.find((path) => existsSync(path)) ?? candidates[0]!;
+}
+
+function readPackagedAgents(): Record<string, PackagedAgentEntry> {
+  const path = packagedAgentsPath();
+  let value: unknown;
+  try {
+    value = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    throw new Error(`Invalid packaged agents.json at ${path}: ${(error as Error).message}`);
+  }
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`Invalid packaged agents.json at ${path}: expected an object`);
+  }
+
+  const entries: Record<string, PackagedAgentEntry> = {};
+  for (const [id, entry] of Object.entries(value)) {
+    if (!/^[a-z][a-z0-9-]*$/u.test(id) || id in BUILTIN_AGENT_SPECS) {
+      throw new Error(`Invalid packaged agent id "${id}"`);
+    }
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error(`Invalid packaged agent "${id}": expected an object`);
+    }
+    const candidate = entry as Record<string, unknown>;
+    if (
+      typeof candidate.name !== 'string' ||
+      candidate.name.trim() === '' ||
+      typeof candidate.projectSkillDir !== 'string' ||
+      candidate.projectSkillDir.trim() === '' ||
+      typeof candidate.globalSkillDir !== 'string' ||
+      candidate.globalSkillDir.trim() === ''
+    ) {
+      throw new Error(`Invalid packaged agent "${id}": name and skill directories are required`);
+    }
+    entries[id] = {
+      name: candidate.name,
+      projectSkillDir: candidate.projectSkillDir,
+      globalSkillDir: candidate.globalSkillDir,
+    };
+  }
+  return entries;
+}
+
+function createPackagedAgentSpec(entry: PackagedAgentEntry): AgentSpec {
+  return {
+    displayName: entry.name,
+    skillsDir: entry.projectSkillDir,
+    globalSkillsDir: ({ home }) => resolveConfiguredPath(entry.globalSkillDir, home),
+    detect: () => false,
+  };
+}
+
+function resolveConfiguredPath(value: string, base: string): string {
+  return resolve(expandHomePrefix(value, base));
+}
+
+/** Load the packaged custom Agent baseline for CLI commands. Idempotent per process. */
+export function configureCliAgents(): void {
+  if (packagedAgentsLoaded) return;
+  const packaged = readPackagedAgents();
+  for (const [id, entry] of Object.entries(packaged)) {
+    AGENT_SPECS[id as AgentType] = createPackagedAgentSpec(entry);
+  }
+  AGENT_IDS = [...Object.keys(AGENT_SPECS)] as AgentType[];
+  AGENT_PROJECT_SKILL_DIRS = buildProjectSkillDirs();
+  agentCache.clear();
+  packagedAgentsLoaded = true;
+}
+
 function resolveGlobalSkillsDir(spec: AgentSpec, ctx?: PathContext): string | undefined {
   const resolver = spec.globalSkillsDir;
   if (resolver === undefined) return undefined;
@@ -927,9 +1020,6 @@ function createAgentConfig(type: AgentType, spec: AgentSpec): AgentConfig {
     detectInstalled: async (cwd = process.cwd()) => runDetect(spec, createDetectContext(cwd)),
   };
 }
-
-const AGENT_IDS = Object.keys(AGENT_SPECS) as AgentType[];
-const agentCache = new Map<AgentType, AgentConfig>();
 
 export const UNIVERSAL_AGENT_ID: AgentType = 'universal';
 
@@ -988,16 +1078,21 @@ export const agents: Record<AgentType, AgentConfig> = new Proxy(
 );
 
 /** Agent project skill dirs scanned during discovery (excludes root `skills/`). */
-export const AGENT_PROJECT_SKILL_DIRS = [
-  ...new Set(
-    AGENT_IDS.flatMap((id) => {
-      const spec = AGENT_SPECS[id];
-      return [spec.skillsDir, ...(spec.legacySkillsDirs ?? [])];
-    })
-  ),
-]
-  .filter((dir) => dir !== 'skills')
-  .sort();
+function buildProjectSkillDirs(): string[] {
+  return [
+    ...new Set(
+      AGENT_IDS.flatMap((id) => {
+        const spec = AGENT_SPECS[id];
+        return [spec.skillsDir, ...(spec.legacySkillsDirs ?? [])];
+      })
+    ),
+  ]
+    .filter((dir) => dir !== 'skills')
+    .sort();
+}
+
+/** Agent project skill dirs scanned during discovery (excludes root `skills/`). */
+export let AGENT_PROJECT_SKILL_DIRS = buildProjectSkillDirs();
 
 /** Resolve unique legacy skill directories eligible for migration (excludes canonical and any active agent dir). */
 export function getMigratableLegacySkillsDirs(

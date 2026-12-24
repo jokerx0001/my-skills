@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import { homedir } from 'os';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { agents } from '../src/agents/definitions.ts';
 
 let hasErrors = false;
@@ -84,9 +86,43 @@ function checkDuplicateSkillsDirs() {
   }
 }
 
+function checkPackagedAgents() {
+  const path = join(import.meta.dirname, '..', 'agents.json');
+  let value: unknown;
+  try {
+    value = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (cause) {
+    error(`Invalid packaged agents.json: ${(cause as Error).message}`);
+    return;
+  }
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    error('Invalid packaged agents.json: expected an object');
+    return;
+  }
+  for (const [id, entry] of Object.entries(value)) {
+    const candidate = entry as Record<string, unknown>;
+    if (!/^[a-z][a-z0-9-]*$/u.test(id) || Object.hasOwn(agents, id)) {
+      error(`Invalid packaged agent id "${id}"`);
+    } else if (
+      candidate === null ||
+      typeof candidate !== 'object' ||
+      Array.isArray(candidate) ||
+      typeof candidate.name !== 'string' ||
+      candidate.name.trim() === '' ||
+      typeof candidate.projectSkillDir !== 'string' ||
+      candidate.projectSkillDir.trim() === '' ||
+      typeof candidate.globalSkillDir !== 'string' ||
+      candidate.globalSkillDir.trim() === ''
+    ) {
+      error(`Invalid packaged agent "${id}": name and skill directories are required`);
+    }
+  }
+}
+
 console.log('Validating agents...\n');
 
 checkDuplicateDisplayNames();
+checkPackagedAgents();
 // It's fine to have duplicate skills dirs
 // checkDuplicateSkillsDirs();
 
