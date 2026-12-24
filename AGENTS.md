@@ -321,3 +321,17 @@ If a dedicated agent entry is still needed:
 
 - **Keep `src/agents/definitions.ts` lazy and on-demand**: Never perform eager filesystem I/O (`existsSync`, `readFileSync`), `homedir()`, `platform()`, or `process.env` lookups at module import time. Define agents in `AGENT_SPECS` using static strings or lazy resolver/detector functions so paths and detection only run when accessed.
 - **Keep the rest of `src/` agent-agnostic**: Outside `src/agents/definitions.ts` (and `src/agents/detect.ts` for runtime host-agent detection), never hardcode agent IDs (such as `agent === '...'`) in `src/agents/installer.ts`, `src/commands/`, `src/api/`, or `src/skills/`. Express agent-specific behavior declaratively as optional capabilities or hooks on `AgentConfig` in `src/types.ts` and implement them in `src/agents/definitions.ts`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+This repo has a single domain context. See `docs/agents/domain.md`.
