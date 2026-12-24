@@ -98,7 +98,7 @@ export const clackPromptScenes: readonly PreviewScene[] = [
     group: 'prompt',
     title: 'Clack Audit Flagged Confirmation',
     description:
-      'Real `reportFlaggedAudit` inside `withClackWarnings` followed by `@clack/prompts` confirmation in a `skills update` flow.',
+      'Real `reportFlaggedAudit` inside `withClackWarnings` followed by `@clack/prompts` confirmation in a `my-skills update` flow.',
     columns: 100,
     render: async () => {
       const url = 'https://skills.sh/vercel-labs/agent-browser/agent-browser';

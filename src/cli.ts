@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { BOLD, DIM, GRAYS, RESET, TEXT } from './ui/color.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const CLI_NAME = 'my-skills';
 
 function getVersion(): string {
   try {
@@ -64,7 +65,7 @@ function showBanner(): void {
     ],
   ];
   const commandWidth = Math.max(
-    ...groups.flat().map(([cmd, arg]) => `skills ${cmd}${arg ? ` ${arg}` : ''}`.length)
+    ...groups.flat().map(([cmd, arg]) => `${CLI_NAME} ${cmd}${arg ? ` ${arg}` : ''}`.length)
   );
 
   showLogo();
@@ -73,16 +74,16 @@ function showBanner(): void {
   for (const group of groups) {
     console.log();
     for (const [cmd, arg, desc] of group) {
-      const plain = `skills ${cmd}${arg ? ` ${arg}` : ''}`;
+      const plain = `${CLI_NAME} ${cmd}${arg ? ` ${arg}` : ''}`;
       const styled = arg
-        ? `${DIM}skills${RESET} ${TEXT}${cmd}${RESET} ${DIM}${arg}${RESET}`
-        : `${DIM}skills${RESET} ${TEXT}${cmd}${RESET}`;
+        ? `${DIM}${CLI_NAME}${RESET} ${TEXT}${cmd}${RESET} ${DIM}${arg}${RESET}`
+        : `${DIM}${CLI_NAME}${RESET} ${TEXT}${cmd}${RESET}`;
       const pad = ' '.repeat(commandWidth - plain.length + 2);
       console.log(`  ${styled}${pad}${DIM}${desc}${RESET}`);
     }
   }
   console.log();
-  console.log(`${DIM}try:${RESET} npx skills add vercel-labs/agent-skills`);
+  console.log(`${DIM}try:${RESET} npx ${CLI_NAME} add vercel-labs/agent-skills`);
   console.log();
   console.log(`Discover more skills at ${TEXT}https://skills.sh/${RESET}`);
   console.log();
@@ -90,34 +91,34 @@ function showBanner(): void {
 
 function showHelp(): void {
   const examples: Array<[command: string, description?: string]> = [
-    ['skills add vercel-labs/agent-skills'],
-    ['skills use vercel-labs/agent-skills@vercel-optimize | claude'],
-    ['skills use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code'],
-    ['skills add vercel-labs/agent-skills -g'],
-    ['skills add vercel-labs/agent-skills --agent claude-code cursor'],
-    ['skills add vercel-labs/agent-skills --skill pr-review commit'],
-    ['skills add vercel-labs/agent-skills --json -y', 'JSON output'],
-    ['skills remove', 'interactive remove'],
-    ['skills remove web-design', 'remove by name'],
-    ['skills rm --global frontend-design'],
-    ['skills list', 'list project skills'],
-    ['skills ls -g', 'list global skills'],
-    ['skills ls -a claude-code', 'filter by agent'],
-    ['skills ls --json', 'JSON output'],
-    ['skills find', 'interactive search'],
-    ['skills find typescript', 'search by keyword'],
-    ['skills find react --owner vercel', 'search within an owner'],
-    ['skills update'],
-    ['skills update my-skill', 'update a single skill'],
-    ['skills update -g', 'update global skills only'],
-    ['skills migrate --dry-run', 'preview legacy skill migration'],
-    ['skills migrate -g -y', 'migrate global legacy skills'],
-    ['skills install', 'restore from skills-lock.json'],
-    ['skills init my-skill'],
-    ['skills sync', 'sync from node_modules'],
-    ['skills sync -y', 'sync without prompts'],
-    ['skills config', 'show effective configuration'],
-    ['skills config set -g scope global', 'set global default scope'],
+    [`${CLI_NAME} add vercel-labs/agent-skills`],
+    [`${CLI_NAME} use vercel-labs/agent-skills@vercel-optimize | claude`],
+    [`${CLI_NAME} use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code`],
+    [`${CLI_NAME} add vercel-labs/agent-skills -g`],
+    [`${CLI_NAME} add vercel-labs/agent-skills --agent claude-code cursor`],
+    [`${CLI_NAME} add vercel-labs/agent-skills --skill pr-review commit`],
+    [`${CLI_NAME} add vercel-labs/agent-skills --json -y`, 'JSON output'],
+    [`${CLI_NAME} remove`, 'interactive remove'],
+    [`${CLI_NAME} remove web-design`, 'remove by name'],
+    [`${CLI_NAME} rm --global frontend-design`],
+    [`${CLI_NAME} list`, 'list project skills'],
+    [`${CLI_NAME} ls -g`, 'list global skills'],
+    [`${CLI_NAME} ls -a claude-code`, 'filter by agent'],
+    [`${CLI_NAME} ls --json`, 'JSON output'],
+    [`${CLI_NAME} find`, 'interactive search'],
+    [`${CLI_NAME} find typescript`, 'search by keyword'],
+    [`${CLI_NAME} find react --owner vercel`, 'search within an owner'],
+    [`${CLI_NAME} update`],
+    [`${CLI_NAME} update my-skill`, 'update a single skill'],
+    [`${CLI_NAME} update -g`, 'update global skills only'],
+    [`${CLI_NAME} migrate --dry-run`, 'preview legacy skill migration'],
+    [`${CLI_NAME} migrate -g -y`, 'migrate global legacy skills'],
+    [`${CLI_NAME} install`, 'restore from skills-lock.json'],
+    [`${CLI_NAME} init my-skill`],
+    [`${CLI_NAME} sync`, 'sync from node_modules'],
+    [`${CLI_NAME} sync -y`, 'sync without prompts'],
+    [`${CLI_NAME} config`, 'show effective configuration'],
+    [`${CLI_NAME} config set -g scope global`, 'set global default scope'],
   ];
   const exampleWidth = Math.max(
     ...examples.filter(([, description]) => description).map(([command]) => command.length)
@@ -131,7 +132,7 @@ function showHelp(): void {
     })
     .join('\n');
   console.log(`
-${BOLD}Usage:${RESET} skills <command> [options]
+${BOLD}Usage:${RESET} ${CLI_NAME} <command> [options]
 
 ${BOLD}Manage Skills:${RESET}
   add <package>           Add a skill package (alias: a)
@@ -258,7 +259,7 @@ Discover more skills at ${TEXT}https://skills.sh/${RESET}
 
 function showRemoveHelp(): void {
   console.log(`
-${BOLD}Usage:${RESET} skills remove [skills...] [options]
+${BOLD}Usage:${RESET} ${CLI_NAME} remove [skills...] [options]
 
 ${BOLD}Description:${RESET}
   Remove installed skills from agents. If no skill names are provided,
@@ -277,13 +278,13 @@ ${BOLD}Options:${RESET}
   --all              Remove every installed skill (-y implied). Do not combine with named skills.
 
 ${BOLD}Examples:${RESET}
-  ${DIM}$${RESET} skills remove                           ${DIM}# interactive selection${RESET}
-  ${DIM}$${RESET} skills remove my-skill                   ${DIM}# remove specific skill${RESET}
-  ${DIM}$${RESET} skills remove skill1 skill2 -y           ${DIM}# remove multiple skills${RESET}
-  ${DIM}$${RESET} skills remove --global my-skill          ${DIM}# remove from global scope${RESET}
-  ${DIM}$${RESET} skills rm my-skill --agent claude-code   ${DIM}# remove from specific agent${RESET}
-  ${DIM}$${RESET} skills remove --all                      ${DIM}# remove all skills${RESET}
-  ${DIM}$${RESET} skills remove --skill '*' -a cursor      ${DIM}# remove all skills from cursor${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove                           ${DIM}# interactive selection${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove my-skill                   ${DIM}# remove specific skill${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove skill1 skill2 -y           ${DIM}# remove multiple skills${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove --global my-skill          ${DIM}# remove from global scope${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} rm my-skill --agent claude-code   ${DIM}# remove from specific agent${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove --all                      ${DIM}# remove all skills${RESET}
+  ${DIM}$${RESET} ${CLI_NAME} remove --skill '*' -a cursor      ${DIM}# remove all skills from cursor${RESET}
 
 Discover more skills at ${TEXT}https://skills.sh/${RESET}
 `);

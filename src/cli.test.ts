@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { createTestHomeEnvironment, runCli } from './utils/test-utils.ts';
 
-describe('skills CLI', () => {
+describe('my-skills CLI', () => {
   describe('subcommand --help', () => {
     // Each subcommand invoked with --help/-h must short-circuit to help output
     // before the subcommand handler runs, so no side effects (telemetry,
@@ -25,7 +25,7 @@ describe('skills CLI', () => {
       it(label, () => {
         const result = runCli([command, '--help']);
         expect(result.exitCode).toBe(0);
-        expect(result.stdout).toContain('Usage: skills <command> [options]');
+        expect(result.stdout).toContain('Usage: my-skills <command> [options]');
       });
     }
   });

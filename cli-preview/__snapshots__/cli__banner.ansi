@@ -22,6 +22,6 @@
   [38;5;102mskills[0m [38;5;145msync[0m                   [38;5;102mSync skills from node_modules[0m
   [38;5;102mskills[0m [38;5;145mconfig[0m                 [38;5;102mView and edit YAML configuration[0m
 
-[38;5;102mtry:[0m npx skills add vercel-labs/agent-skills
+[38;5;102mtry:[0m npx my-skills add vercel-labs/agent-skills
 
 Discover more skills at [38;5;145mhttps://skills.sh/[0m

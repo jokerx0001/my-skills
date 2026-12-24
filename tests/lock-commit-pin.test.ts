@@ -220,7 +220,7 @@ describe('lock commit pin', () => {
       const github = 'example/skills';
       const ssh = `${transport}${github}.git`;
       const other = 'https://git.example.test/owner/another.git';
-      // The github.com ssh fixture makes `skills check` query api.github.com, so proxied
+      // The github.com ssh fixture makes `my-skills check` query api.github.com, so proxied
       // environments need their proxy variables. runCli otherwise drops them.
       for (const name of PROXY_ENV_VARS) {
         const value = process.env[name];
@@ -252,7 +252,7 @@ describe('lock commit pin', () => {
       const check = cli('check', '-p', '--source', `https://github.com/${github}`);
       expect(check.exitCode).toBe(1);
       expect(check.stdout).toContain(
-        '2 skill(s) can be updated; run npx skills update with the same filters'
+        '2 skill(s) can be updated; run npx my-skills update with the same filters'
       );
       expect(check.stdout).not.toContain('unselected has an update');
       expect(readLock()).toEqual(before);
@@ -299,7 +299,7 @@ describe('lock commit pin', () => {
 
     const result = cli('update', '-p', '-y', 'owner/skills');
     expect(result.exitCode).toBe(0);
-    expect(result.stdout).toContain('npx skills update --source owner/skills');
+    expect(result.stdout).toContain('npx my-skills update --source owner/skills');
   });
 
   describe('experimental_sync', () => {

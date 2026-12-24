@@ -1,4 +1,4 @@
-# skills
+# my-skills
 
 CLI for the open agent skills ecosystem. Discover reusable agent instructions at [skills.sh](https://skills.sh).
 
@@ -8,9 +8,9 @@ Supports **OpenCode**, **Claude Code**, **Codex**, **Cursor**, and [74 more](doc
 
 <p>
   <a href="https://vercel.com/labs#labs-products"><img alt="Vercel Labs Product" src="https://img.shields.io/badge/LABS-PRODUCT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/skills"><img alt="npm version: skills" src="https://img.shields.io/npm/v/skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://www.npmjs.com/package/my-skills"><img alt="npm version: my-skills" src="https://img.shields.io/npm/v/my-skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
   <a href="https://github.com/vercel-labs/skills/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/vercel-labs/skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/skills"><img alt="npm downloads per month: skills" src="https://img.shields.io/npm/dm/skills.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
+  <a href="https://www.npmjs.com/package/my-skills"><img alt="npm downloads per month: my-skills" src="https://img.shields.io/npm/dm/my-skills.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
   <a href="https://skills.sh/vercel-labs/skills"><img alt="skills.sh" src="https://skills.sh/b/vercel-labs/skills?style=for-the-badge" height="28"></a>
 </p>
 
@@ -20,44 +20,44 @@ Requires Node.js >= 22.20. Install to the current project by default; pass `-g` 
 
 ```bash
 # Add skills from a repo (interactive)
-npx skills add vercel-labs/agent-skills
+npx my-skills add vercel-labs/agent-skills
 
 # Target one skill and agent
-npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
+npx my-skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
 
 # Search skills.sh
-npx skills find
+npx my-skills find
 
 # Run one skill without installing (omit --agent to print the prompt)
-npx skills use vercel-labs/agent-skills@web-design-guidelines --agent claude-code
+npx my-skills use vercel-labs/agent-skills@web-design-guidelines --agent claude-code
 
 # Sync skills bundled in npm dependencies and package.json
-npx skills sync -y
+npx my-skills sync -y
 
 # Restore project skills from skills-lock.json
-npx skills install
+npx my-skills install
 
 # Scaffold a new SKILL.md
-npx skills init my-skill
+npx my-skills init my-skill
 ```
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| [`npx skills add <source>`](docs/commands.md#skills-add) | Install skills from git repos, URLs, or local paths |
-| [`npx skills find [query]`](docs/commands.md#skills-find) | Search for skills |
-| [`npx skills install`](docs/commands.md#skills-install) | Restore skills from `skills-lock.json` |
-| [`npx skills sync`](docs/commands.md#skills-sync) | Sync skills from npm packages and `package.json` |
-| [`npx skills list`](docs/commands.md#skills-list) | List installed skills |
-| [`npx skills use <source>@<skill>`](docs/commands.md#skills-use) | Run one skill without installing |
-| [`npx skills check`](docs/commands.md#skills-check) | Check for updates and local changes |
-| [`npx skills update [skills...]`](docs/commands.md#skills-update) | Update installed skills |
-| [`npx skills remove [skills...]`](docs/commands.md#skills-remove) | Remove installed skills |
-| [`npx skills init [name]`](docs/commands.md#skills-init) | Create a `SKILL.md` template |
-| [`npx skills config`](docs/commands.md#skills-config) | View, edit, and validate YAML config |
+| [`npx my-skills add <source>`](docs/commands.md#my-skills-add) | Install skills from git repos, URLs, or local paths |
+| [`npx my-skills find [query]`](docs/commands.md#my-skills-find) | Search for skills |
+| [`npx my-skills install`](docs/commands.md#my-skills-install) | Restore skills from `skills-lock.json` |
+| [`npx my-skills sync`](docs/commands.md#my-skills-sync) | Sync skills from npm packages and `package.json` |
+| [`npx my-skills list`](docs/commands.md#my-skills-list) | List installed skills |
+| [`npx my-skills use <source>@<skill>`](docs/commands.md#my-skills-use) | Run one skill without installing |
+| [`npx my-skills check`](docs/commands.md#my-skills-check) | Check for updates and local changes |
+| [`npx my-skills update [skills...]`](docs/commands.md#my-skills-update) | Update installed skills |
+| [`npx my-skills remove [skills...]`](docs/commands.md#my-skills-remove) | Remove installed skills |
+| [`npx my-skills init [name]`](docs/commands.md#my-skills-init) | Create a `SKILL.md` template |
+| [`npx my-skills config`](docs/commands.md#my-skills-config) | View, edit, and validate YAML config |
 
-Run `npx skills --help` or read the [CLI reference](docs/commands.md) for all flags and source formats.
+Run `npx my-skills --help` or read the [CLI reference](docs/commands.md) for all flags and source formats.
 
 ## Lock File Content Hash
 
@@ -80,11 +80,11 @@ Test vectors:
 
 The last vector equals `printf 'SKILL.md\0002\000a\ndocs/b.md\0002\000b\n' | sha256sum`.
 
-Git entries also store `commit`. `skills install` (with or without `--frozen-lockfile`) and `skills sync --frozen-lockfile` fetch that commit instead of the latest commit on `ref`, keeping `computedHash` stable after upstream changes. `skills update` advances `commit` and backfills it on older entries. The Git host must support fetching commits by SHA (GitHub and GitLab do).
+Git entries also store `commit`. `my-skills install` (with or without `--frozen-lockfile`) and `my-skills sync --frozen-lockfile` fetch that commit instead of the latest commit on `ref`, keeping `computedHash` stable after upstream changes. `my-skills update` advances `commit` and backfills it on older entries. The Git host must support fetching commits by SHA (GitHub and GitLab do).
 
 Skills installed with `--rename` hash the installed copy (whose `SKILL.md` frontmatter holds the new `name`), so the hash differs from upstream.
 
-Reading a v1 lock upgrades it offline: installed skills matching their v1 hash receive a computed v2 hash; other entries receive an empty hash until `skills install` refetches them (`--frozen-lockfile` fails until then).
+Reading a v1 lock upgrades it offline: installed skills matching their v1 hash receive a computed v2 hash; other entries receive an empty hash until `my-skills install` refetches them (`--frozen-lockfile` fails until then).
 
 ## Documentation
 
@@ -92,7 +92,7 @@ Reading a v1 lock upgrades it offline: installed skills matching their v1 hash r
 - [Supported agents](docs/agents.md): agent IDs, skill directories, and feature matrix
 - [Creating skills](docs/creating-skills.md): `SKILL.md` frontmatter, discovery paths, and plugin manifests
 - [Troubleshooting and configuration](docs/troubleshooting.md): common fixes, env vars, submodules, and telemetry
-- [Programmatic API](docs/api.md): library entry (`import { installSkills } from 'skills'`)
+- [Programmatic API](docs/api.md): library entry (`import { installSkills } from 'my-skills'`)
 
 ## Telemetry
 

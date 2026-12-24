@@ -252,7 +252,7 @@ export const addOutputScenes: readonly PreviewScene[] = [
 
         const conflicts: CategoryConflictMap = new Map();
         const notice = Promise.resolve(
-          `2 installed skills have updates available. Run ${pc.cyan('skills update')} to refresh.`
+          `2 installed skills have updates available. Run ${pc.cyan('my-skills update')} to refresh.`
         );
 
         const raw = await captureConsole(async () => {
@@ -487,7 +487,7 @@ export const addOutputScenes: readonly PreviewScene[] = [
     group: 'add',
     title: 'Security Audit Blocked (Critical Risk)',
     description:
-      'Real non-interactive / host-agent `skills add` output blocking a critical security audit finding with SKILLS_AUDIT_BLOCKED.',
+      'Real non-interactive / host-agent `my-skills add` output blocking a critical security audit finding with SKILLS_AUDIT_BLOCKED.',
     columns: 100,
     render: () =>
       captureConsole(() => {

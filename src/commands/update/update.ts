@@ -850,7 +850,7 @@ function getProjectSkillsForUpdate(
 
 function printPruneTip(): void {
   console.log(
-    `  ${DIM}Tip: To remove verified deleted skills, run${RESET} ${TEXT}npx skills update -p --prune${RESET}`
+    `  ${DIM}Tip: To remove verified deleted skills, run${RESET} ${TEXT}npx my-skills update -p --prune${RESET}`
   );
 }
 
@@ -1061,7 +1061,7 @@ function printNewWellKnownSkills(baseUrl: string, newSkills: string[], isGlobal:
     `  ${DIM}${newSkills.length} new skill(s) available from this source:${RESET} ${names.join(', ')}`
   );
   console.log(
-    `    ${DIM}To install: ${TEXT}npx skills add ${baseUrl} --skill ${names.join(' ')}${isGlobal ? ' -g' : ''}${RESET}`
+    `    ${DIM}To install: ${TEXT}npx my-skills add ${baseUrl} --skill ${names.join(' ')}${isGlobal ? ' -g' : ''}${RESET}`
   );
 }
 
@@ -1347,7 +1347,7 @@ function printNewGitSkillsTip(source: string, newSkills: string[], isGlobal: boo
     `${indent}${DIM}${label} from ${sanitizeMetadata(source)}${listed ? ':' : ''}${RESET}${listed}`
   );
   console.log(
-    `${indent}  ${DIM}Tip: To install new skills, run${RESET} ${TEXT}npx skills update ${scopeFlag} --discover${RESET}`
+    `${indent}  ${DIM}Tip: To install new skills, run${RESET} ${TEXT}npx my-skills update ${scopeFlag} --discover${RESET}`
   );
 }
 
@@ -2147,7 +2147,7 @@ async function updateScopeSkills(
       const prefix = isGlobal ? '' : 'project ';
       const flag = isGlobal ? ' -g' : '';
       console.log(
-        `${DIM}Install ${prefix}skills with${RESET} ${TEXT}npx skills add <package>${flag}${RESET}`
+        `${DIM}Install ${prefix}skills with${RESET} ${TEXT}npx my-skills add <package>${flag}${RESET}`
       );
     }
     return { ...counts, count: 0 };
@@ -2882,7 +2882,7 @@ async function runUpdateFlow(options: UpdateCheckOptions, mode: 'update' | 'chec
     const source = options.skills.find((name) => name.includes('/'));
     if (source) {
       console.log(
-        `${DIM}To filter by source, run${RESET} ${TEXT}npx skills ${mode} --source ${source}${RESET}`
+        `${DIM}To filter by source, run${RESET} ${TEXT}npx my-skills ${mode} --source ${source}${RESET}`
       );
     }
   }
@@ -2895,8 +2895,8 @@ async function runUpdateFlow(options: UpdateCheckOptions, mode: 'update' | 'chec
   }
   if (outdatedCount > 0) {
     const command = options.source
-      ? `${BOLD}npx skills update${RESET}${TEXT} with the same filters`
-      : `${BOLD}npx skills update${RESET}${TEXT}`;
+      ? `${BOLD}npx my-skills update${RESET}${TEXT} with the same filters`
+      : `${BOLD}npx my-skills update${RESET}${TEXT}`;
     console.log(
       `${TEXT}${outdatedCount} skill(s) can be updated; run ${command} to install${RESET}`
     );
@@ -2905,7 +2905,7 @@ async function runUpdateFlow(options: UpdateCheckOptions, mode: 'update' | 'chec
   if (modifiedCount > 0) {
     const hint = options.source
       ? ''
-      : `; run ${BOLD}npx skills install --force${RESET}${TEXT} to restore them`;
+      : `; run ${BOLD}npx my-skills install --force${RESET}${TEXT} to restore them`;
     console.log(`${TEXT}${modifiedCount} skill(s) differ from skills-lock.json${hint}${RESET}`);
     process.exitCode = 1;
   }

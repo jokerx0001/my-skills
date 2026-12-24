@@ -28,7 +28,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/find-ninth-result',
     group: 'commands',
-    title: 'skills find (Ninth Result)',
+    title: 'my-skills find (Ninth Result)',
     description: 'Press Down eight times in ten search results to scroll the ninth into view.',
     render: () =>
       execFileSync(process.execPath, [join(import.meta.dirname, 'find-prompt.ts')], {
@@ -39,7 +39,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/find-failed',
     group: 'commands',
-    title: 'skills find (Search unavailable)',
+    title: 'my-skills find (Search unavailable)',
     description: 'A failed search request must not look like an empty result.',
     columns: 100,
     render: () =>
@@ -58,7 +58,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/find-source-fallback',
     group: 'commands',
-    title: 'skills find (Mixed sources)',
+    title: 'my-skills find (Mixed sources)',
     description: 'GitHub, well-known URL, bare domain and missing source in one search.',
     columns: 100,
     render: () =>
@@ -96,7 +96,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/update-discover-json',
     group: 'commands',
-    title: 'skills update --discover --json',
+    title: 'my-skills update --discover --json',
     description: 'JSON result of discovering a new skill from a tracked local Git source.',
     columns: 100,
     render: () =>
@@ -129,9 +129,9 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/list-populated',
     group: 'commands',
-    title: 'skills list (Populated)',
+    title: 'my-skills list (Populated)',
     description:
-      'Real `skills list` output with universal, symlinked, untracked, and missing locked skills.',
+      'Real `my-skills list` output with universal, symlinked, untracked, and missing locked skills.',
     columns: 100,
     render: () =>
       withIsolatedWorkspace(async ({ homeDir, projectDir }) => {
@@ -201,9 +201,9 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/list-many-agents',
     group: 'commands',
-    title: 'skills list (Many Agents)',
+    title: 'my-skills list (Many Agents)',
     description:
-      'Real `skills list` when skills are linked across 10+ universal and non-universal agents.',
+      'Real `my-skills list` when skills are linked across 10+ universal and non-universal agents.',
     columns: 100,
     render: () =>
       withIsolatedWorkspace(async ({ homeDir, projectDir }) => {
@@ -276,7 +276,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/list-json',
     group: 'commands',
-    title: 'skills list --json -a claude-code',
+    title: 'my-skills list --json -a claude-code',
     description: 'JSON output for a project skill installed in Claude Code.',
     columns: 100,
     render: () =>
@@ -298,7 +298,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/list-shared-agent-dir',
     group: 'commands',
-    title: 'skills list (Shared Agent Directory)',
+    title: 'my-skills list (Shared Agent Directory)',
     description: 'List a project skill read by both detected Trae variants.',
     columns: 100,
     render: () =>
@@ -322,8 +322,8 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/list-empty',
     group: 'commands',
-    title: 'skills list (Empty)',
-    description: 'Real `skills list` empty-state output when no project skills are installed.',
+    title: 'my-skills list (Empty)',
+    description: 'Real `my-skills list` empty-state output when no project skills are installed.',
     columns: 100,
     render: () =>
       withIsolatedWorkspace(async ({ homeDir, projectDir }) => {
@@ -339,7 +339,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/update-skipped',
     group: 'commands',
-    title: 'skills update (Skipped skills)',
+    title: 'my-skills update (Skipped skills)',
     description: 'Reinstall commands for a copied, a linked, and a renamed skill from one source.',
     columns: 100,
     render: () =>
@@ -359,7 +359,7 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/config-init-yml',
     group: 'commands',
-    title: 'skills config init (Existing .yml)',
+    title: 'my-skills config init (Existing .yml)',
     description: 'Initialize a project that already has skills.config.yml.',
     columns: 100,
     render: () =>
@@ -379,9 +379,9 @@ export const commandOutputScenes: readonly PreviewScene[] = [
   {
     id: 'commands/config-list',
     group: 'commands',
-    title: 'skills config list',
+    title: 'my-skills config list',
     description:
-      'Real `skills config list` output merging global, local, and default layers with origin badges.',
+      'Real `my-skills config list` output merging global, local, and default layers with origin badges.',
     columns: 100,
     render: () =>
       withIsolatedWorkspace(async ({ homeDir, projectDir }) => {

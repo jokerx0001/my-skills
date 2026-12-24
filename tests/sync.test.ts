@@ -776,7 +776,7 @@ describe('sync command', () => {
       expect(existsSync(canonical('remote-b'))).toBe(false);
     });
 
-    it('never shadows a skill installed with skills add', () => {
+    it('never shadows a skill installed with my-skills add', () => {
       const repo = createSkillsRepo('repo', ['remote-a']);
       declareProject([], [repo]);
       writeSkill(canonical('remote-a'), 'remote-a');
@@ -791,7 +791,7 @@ describe('sync command', () => {
 
       const result = sync();
 
-      expect(result.stdout).toContain('installed with `skills add`');
+      expect(result.stdout).toContain('installed with `my-skills add`');
       expect(existsSync(join(canonical('remote-a'), 'mine.md'))).toBe(true);
     });
 
@@ -988,7 +988,7 @@ describe('sync command', () => {
   describe('CLI routing', () => {
     it('advertises sync in banner', () => {
       const result = runCli([]);
-      expect(result.stdout).toContain('skills sync');
+      expect(result.stdout).toContain('my-skills sync');
       expect(result.stdout).not.toContain('experimental_');
     });
   });

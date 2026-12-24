@@ -48,7 +48,7 @@ function writeLocalLock(cwd: string, skills: Record<string, { computedHash: stri
   writeFileSync(join(cwd, 'skills-lock.json'), JSON.stringify({ version: 2, skills: entries }));
 }
 
-describe('skills migrate', () => {
+describe('my-skills migrate', () => {
   let root: string;
   let project: string;
   let originalCwd: string;

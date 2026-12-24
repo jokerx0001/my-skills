@@ -163,9 +163,9 @@ description: ${description}
   describe('help output', () => {
     it('should include list examples in help', () => {
       const result = runCli(['--help']);
-      expect(result.stdout).toContain('skills list');
-      expect(result.stdout).toContain('skills ls -g');
-      expect(result.stdout).toContain('skills ls -a claude-code');
+      expect(result.stdout).toContain('my-skills list');
+      expect(result.stdout).toContain('my-skills ls -g');
+      expect(result.stdout).toContain('my-skills ls -a claude-code');
     });
   });
 });

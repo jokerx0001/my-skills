@@ -417,7 +417,7 @@ This is a test skill.
       const result = runCli(['remove', 'grilling', '-y'], testHome, { HOME: testHome });
 
       expect(result.exitCode).toBe(1);
-      expect(result.stdout).toContain('skills remove grilling -g');
+      expect(result.stdout).toContain('my-skills remove grilling -g');
       expect(existsSync(skillDir)).toBe(true);
       expect(readFileSync(lockPath, 'utf-8')).toBe(lock);
     });

@@ -1,5 +1,5 @@
 
-Usage: skills <command> [options]
+Usage: my-skills <command> [options]
 
 Manage Skills:
   add <package>           Add a skill package (alias: a)
@@ -118,33 +118,33 @@ Options:
   --version, -v           Show version number
 
 Examples:
-  $ skills add vercel-labs/agent-skills
-  $ skills use vercel-labs/agent-skills@vercel-optimize | claude
-  $ skills use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code
-  $ skills add vercel-labs/agent-skills -g
-  $ skills add vercel-labs/agent-skills --agent claude-code cursor
-  $ skills add vercel-labs/agent-skills --skill pr-review commit
-  $ skills add vercel-labs/agent-skills --json -y  # JSON output
-  $ skills remove                                  # interactive remove
-  $ skills remove web-design                       # remove by name
-  $ skills rm --global frontend-design
-  $ skills list                                    # list project skills
-  $ skills ls -g                                   # list global skills
-  $ skills ls -a claude-code                       # filter by agent
-  $ skills ls --json                               # JSON output
-  $ skills find                                    # interactive search
-  $ skills find typescript                         # search by keyword
-  $ skills find react --owner vercel               # search within an owner
-  $ skills update
-  $ skills update my-skill                         # update a single skill
-  $ skills update -g                               # update global skills only
-  $ skills migrate --dry-run                       # preview legacy skill migration
-  $ skills migrate -g -y                           # migrate global legacy skills
-  $ skills install                                 # restore from skills-lock.json
-  $ skills init my-skill
-  $ skills sync                                    # sync from node_modules
-  $ skills sync -y                                 # sync without prompts
-  $ skills config                                  # show effective configuration
-  $ skills config set -g scope global              # set global default scope
+  $ my-skills add vercel-labs/agent-skills
+  $ my-skills use vercel-labs/agent-skills@vercel-optimize | claude
+  $ my-skills use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code
+  $ my-skills add vercel-labs/agent-skills -g
+  $ my-skills add vercel-labs/agent-skills --agent claude-code cursor
+  $ my-skills add vercel-labs/agent-skills --skill pr-review commit
+  $ my-skills add vercel-labs/agent-skills --json -y  # JSON output
+  $ my-skills remove                                  # interactive remove
+  $ my-skills remove web-design                       # remove by name
+  $ my-skills rm --global frontend-design
+  $ my-skills list                                    # list project skills
+  $ my-skills ls -g                                   # list global skills
+  $ my-skills ls -a claude-code                       # filter by agent
+  $ my-skills ls --json                               # JSON output
+  $ my-skills find                                    # interactive search
+  $ my-skills find typescript                         # search by keyword
+  $ my-skills find react --owner vercel               # search within an owner
+  $ my-skills update
+  $ my-skills update my-skill                         # update a single skill
+  $ my-skills update -g                               # update global skills only
+  $ my-skills migrate --dry-run                       # preview legacy skill migration
+  $ my-skills migrate -g -y                           # migrate global legacy skills
+  $ my-skills install                                 # restore from skills-lock.json
+  $ my-skills init my-skill
+  $ my-skills sync                                    # sync from node_modules
+  $ my-skills sync -y                                 # sync without prompts
+  $ my-skills config                                  # show effective configuration
+  $ my-skills config set -g scope global              # set global default scope
 
 Discover more skills at https://skills.sh/

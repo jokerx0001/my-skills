@@ -3,7 +3,7 @@ Diagnostics Catalog Preview (src/diagnostics.ts)
 [SKILLS_GIT_AUTH_FAILED] Could not access https://github.com/acme/private-skills.git.
   - Check the repository URL. The repository may have been renamed or deleted.
   - For private repos, ensure you have access
-  - Retry with SSH: npx skills add git@github.com:acme/private-skills.git
+  - Retry with SSH: npx my-skills add git@github.com:acme/private-skills.git
   - Check access with: gh auth status -h github.com or ssh -T git@github.com
 
 [SKILLS_UNKNOWN_OPTION] Unknown option: --dryrun

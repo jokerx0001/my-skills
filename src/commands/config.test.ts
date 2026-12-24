@@ -4,7 +4,7 @@ import { join } from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { runCli } from '../utils/test-utils.ts';
 
-describe('skills config CLI & integration', () => {
+describe('my-skills config CLI & integration', () => {
   let root: string;
   let projectDir: string;
   let homeDir: string;
@@ -148,7 +148,7 @@ describe('skills config CLI & integration', () => {
     expect(existsSync(yaml)).toBe(false);
   });
 
-  it('fails `skills config validate` on warnings (unknown keys or global-only keys in local)', () => {
+  it('fails `my-skills config validate` on warnings (unknown keys or global-only keys in local)', () => {
     writeFileSync(
       join(projectDir, 'skills.config.yaml'),
       'scope: global\ngit:\n  submodules: all\nunknownOption: true\n'
@@ -186,7 +186,7 @@ describe('skills config CLI & integration', () => {
     expect(existsSync(join(projectDir, '.agents', 'skills', 'demo-skill', 'SKILL.md'))).toBe(true);
   });
 
-  it('applies global scope: global to `skills add` and `skills list`, overridden by -p', () => {
+  it('applies global scope: global to `my-skills add` and `my-skills list`, overridden by -p', () => {
     mkdirSync(join(homeDir, '.config', 'skills'), { recursive: true });
     mkdirSync(join(homeDir, '.claude'), { recursive: true });
     writeFileSync(
