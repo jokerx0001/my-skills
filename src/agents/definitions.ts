@@ -26,6 +26,10 @@ type AgentSpec = Omit<AgentConfig, 'name' | 'globalSkillsDir' | 'detectInstalled
   legacyGlobalSkillsDirs?: readonly (string | PathResolver)[];
   /** Path marker under `home`, or custom detector callback. */
   detect: string | ((ctx: DetectContext) => boolean);
+  /** User configuration explicitly replaced the project skills directory. */
+  configuredProjectSkillsDir?: boolean;
+  /** User configuration explicitly replaced the global skills directory. */
+  configuredGlobalSkillsDir?: boolean;
 };
 
 // Match xdg-basedir (like OpenCode/Amp/Goose) across platforms.
@@ -1032,9 +1036,16 @@ function readUserAgents(home: string): Record<string, UserAgentEntry> {
 
 function applyUserAgent(id: string, entry: UserAgentEntry): void {
   const current = AGENT_SPECS[id as AgentType];
+  const hasProjectOverride = Object.hasOwn(entry, 'projectSkillDir');
+  const hasGlobalOverride = Object.hasOwn(entry, 'globalSkillDir');
+  const previouslyReadCanonical = current
+    ? current.globalSkillsDir !== undefined &&
+      current.globalReadsCanonical !== false &&
+      (current.skillsDir === '.agents/skills' || current.globalSkillsDir === '.agents/skills')
+    : false;
   const name = (entry.name as string | undefined) ?? current?.displayName;
   const projectSkillDir = (entry.projectSkillDir as string | undefined) ?? current?.skillsDir;
-  const globalSkillDir = Object.hasOwn(entry, 'globalSkillDir')
+  const globalSkillDir = hasGlobalOverride
     ? (entry.globalSkillDir as string)
     : current?.globalSkillsDir;
   if (!name || !projectSkillDir) return;
@@ -1042,9 +1053,12 @@ function applyUserAgent(id: string, entry: UserAgentEntry): void {
     ...(current ?? { detect: () => false }),
     displayName: name,
     skillsDir: projectSkillDir,
-    ...(globalSkillDir === undefined
-      ? { globalSkillsDir: undefined }
-      : { globalSkillsDir: ({ home }) => resolveConfiguredPath(globalSkillDir, home) }),
+    ...(hasGlobalOverride
+      ? { globalSkillsDir: ({ home }) => resolveConfiguredPath(globalSkillDir as string, home) }
+      : { globalSkillsDir: globalSkillDir }),
+    ...(hasProjectOverride && { configuredProjectSkillsDir: true }),
+    ...(hasGlobalOverride && { configuredGlobalSkillsDir: true }),
+    ...(hasProjectOverride && !hasGlobalOverride && { globalReadsCanonical: previouslyReadCanonical }),
     detect: current?.detect ?? (() => false),
   } as AgentSpec;
 }
@@ -1249,12 +1263,15 @@ export function getNonUniversalAgents(): AgentType[] {
 }
 
 export function isUniversalAgent(type: AgentType): boolean {
-  return AGENT_SPECS[type].skillsDir === '.agents/skills';
+  const spec = AGENT_SPECS[type];
+  return spec.skillsDir === '.agents/skills' && !spec.configuredProjectSkillsDir;
 }
 
 export function readsCanonicalGlobally(type: AgentType): boolean {
   const spec = AGENT_SPECS[type];
   if (spec.globalSkillsDir === undefined || spec.globalReadsCanonical === false) return false;
+  if (spec.configuredGlobalSkillsDir) return false;
+  if (spec.globalReadsCanonical === true) return true;
   return isUniversalAgent(type) || spec.globalSkillsDir === '.agents/skills';
 }
 
