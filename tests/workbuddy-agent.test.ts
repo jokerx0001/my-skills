@@ -329,4 +329,63 @@ describe('packaged WorkBuddy Agent', () => {
       rmSync(source, { recursive: true, force: true });
     }
   });
+
+  it('ignores malformed user configuration while keeping packaged Agents usable', () => {
+    const project = mkdtempSync(join(tmpdir(), 'custom-agent-invalid-json-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'custom-agent-invalid-json-home-'));
+    const source = createSkillSource();
+    try {
+      mkdirSync(join(home, '.config', 'my-skills'), { recursive: true });
+      writeFileSync(join(home, '.config', 'my-skills', 'agents.json'), '{ invalid json');
+      const result = runCli(
+        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(result.exitCode).toBe(0);
+      expect(result.stderr).toContain('agents');
+      expect(
+        existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))
+      ).toBe(true);
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+
+  it('drops invalid user entries without dropping valid custom Agents', () => {
+    const project = mkdtempSync(join(tmpdir(), 'custom-agent-invalid-entry-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'custom-agent-invalid-entry-home-'));
+    const source = createSkillSource();
+    try {
+      mkdirSync(join(home, '.config', 'my-skills'), { recursive: true });
+      writeFileSync(
+        join(home, '.config', 'my-skills', 'agents.json'),
+        JSON.stringify({
+          broken: { name: 'Broken', projectSkillDir: '' },
+          private: {
+            name: 'Private Agent',
+            projectSkillDir: '.private/skills',
+            globalSkillDir: '.private/skills',
+            ignoredMetadata: 'ignored',
+          },
+        })
+      );
+      const result = runCli(
+        ['add', source, '--agent', 'private', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(result.exitCode).toBe(0);
+      expect(result.stderr).toContain('broken');
+      expect(existsSync(join(project, '.private', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
 });
