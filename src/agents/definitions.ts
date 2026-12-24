@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { sanitizeName } from '../skills/sanitize.ts';
 import type { AgentConfig, AgentType } from '../types.ts';
+import { diagnostics, warn } from '../diagnostics.ts';
 
 interface PathContext {
   home: string;
@@ -914,6 +915,13 @@ interface PackagedAgentEntry {
   globalSkillDir: string;
 }
 
+interface UserAgentEntry {
+  name?: unknown;
+  projectSkillDir?: unknown;
+  globalSkillDir?: unknown;
+  [key: string]: unknown;
+}
+
 function packagedAgentsPath(): string {
   const moduleDir = dirname(fileURLToPath(import.meta.url));
   // Source execution is rooted at src/agents, while packed output is rooted at
@@ -971,6 +979,76 @@ function createPackagedAgentSpec(entry: PackagedAgentEntry): AgentSpec {
   };
 }
 
+function userAgentsPath(home: string): string {
+  return join(home, '.config', 'my-skills', 'agents.json');
+}
+
+function isPathValue(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== '' && !value.includes('\0');
+}
+
+function warnInvalidUserAgents(path: string, key: string, expected: string): void {
+  warn(diagnostics.SKILLS_CONFIG_INVALID_VALUE({ path, key, expected }));
+}
+
+function readUserAgents(home: string): Record<string, UserAgentEntry> {
+  const path = userAgentsPath(home);
+  if (!existsSync(path)) return {};
+
+  let value: unknown;
+  try {
+    value = JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    warnInvalidUserAgents(path, 'agents', 'valid JSON object');
+    return {};
+  }
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    warnInvalidUserAgents(path, 'agents', 'JSON object');
+    return {};
+  }
+
+  const entries: Record<string, UserAgentEntry> = {};
+  for (const [id, raw] of Object.entries(value)) {
+    if (!/^[a-z][a-z0-9-]*$/u.test(id) || raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+      warnInvalidUserAgents(path, id, 'an agent object with valid fields');
+      continue;
+    }
+    const entry = raw as UserAgentEntry;
+    const hasName = Object.hasOwn(entry, 'name');
+    const hasProject = Object.hasOwn(entry, 'projectSkillDir');
+    const hasGlobal = Object.hasOwn(entry, 'globalSkillDir');
+    const validName = !hasName || typeof entry.name === 'string' && entry.name.trim() !== '';
+    const validProject = !hasProject || isPathValue(entry.projectSkillDir);
+    const validGlobal = !hasGlobal || isPathValue(entry.globalSkillDir);
+    const known = AGENT_SPECS[id as AgentType];
+    if (!validName || !validProject || !validGlobal || (!known && (!hasName || !hasProject || !hasGlobal))) {
+      warnInvalidUserAgents(path, id, 'name, projectSkillDir, and globalSkillDir');
+      continue;
+    }
+    entries[id] = entry;
+  }
+  return entries;
+}
+
+function applyUserAgent(id: string, entry: UserAgentEntry): void {
+  const current = AGENT_SPECS[id as AgentType];
+  const name = (entry.name as string | undefined) ?? current?.displayName;
+  const projectSkillDir = (entry.projectSkillDir as string | undefined) ?? current?.skillsDir;
+  const globalSkillDir = Object.hasOwn(entry, 'globalSkillDir')
+    ? (entry.globalSkillDir as string)
+    : current?.globalSkillsDir;
+  if (!name || !projectSkillDir) return;
+  AGENT_SPECS[id as AgentType] = {
+    ...(current ?? { detect: () => false }),
+    displayName: name,
+    skillsDir: projectSkillDir,
+    ...(globalSkillDir === undefined
+      ? { globalSkillsDir: undefined }
+      : { globalSkillsDir: ({ home }) => resolveConfiguredPath(globalSkillDir, home) }),
+    detect: current?.detect ?? (() => false),
+  } as AgentSpec;
+}
+
 function resolveConfiguredPath(value: string, base: string): string {
   return resolve(expandHomePrefix(value, base));
 }
@@ -982,6 +1060,8 @@ export function configureCliAgents(): void {
   for (const [id, entry] of Object.entries(packaged)) {
     AGENT_SPECS[id as AgentType] = createPackagedAgentSpec(entry);
   }
+  const home = process.env.HOME?.trim() || process.env.USERPROFILE?.trim() || homedir();
+  for (const [id, entry] of Object.entries(readUserAgents(home))) applyUserAgent(id, entry);
   AGENT_IDS = [...Object.keys(AGENT_SPECS)] as AgentType[];
   AGENT_PROJECT_SKILL_DIRS = buildProjectSkillDirs();
   agentCache.clear();
