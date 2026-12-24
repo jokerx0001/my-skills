@@ -313,6 +313,11 @@ async function main(): Promise<void> {
     return;
   }
 
+  // Custom Agent configuration is a CLI concern. Keep the library entry point
+  // on the built-in registry unless the command runner explicitly opts in.
+  const { configureCliAgents } = await import('./agents/definitions.ts');
+  configureCliAgents();
+
   // Short-circuit --help/-h before dispatch so handlers never run side effects.
   if (restArgs.includes('--help') || restArgs.includes('-h')) {
     if (command === 'remove' || command === 'rm' || command === 'r') {

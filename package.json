@@ -21,11 +21,12 @@
     "bin",
     "docs",
     "schema",
+    "agents.json",
     "README.md",
     "ThirdPartyNoticeText.txt"
   ],
   "scripts": {
-    "build": "node scripts/generate-licenses.ts && obuild",
+    "build": "node scripts/generate-licenses.ts && node scripts/validate-agents.ts && obuild",
     "api:update": "UPDATE_SNAPSHOT=1 pnpm build",
     "api:update:breaking": "UPDATE_SNAPSHOT=1 TSNAPI_ALLOW_BREAKING=1 pnpm build",
     "generate-licenses": "node scripts/generate-licenses.ts",

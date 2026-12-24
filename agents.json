@@ -1,0 +1,7 @@
+{
+  "workbuddy": {
+    "name": "WorkBuddy",
+    "projectSkillDir": ".workbuddy/skills",
+    "globalSkillDir": ".workbuddy/skills"
+  }
+}
