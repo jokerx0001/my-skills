@@ -23,7 +23,7 @@ import {
   detectInstalledAgents,
   getAgentIds,
   getAgentSkillsDirMap,
-  resolveConfiguredPath,
+  resolveProjectSkillsDir,
   isUniversalAgent,
   readsCanonicalGlobally,
   supportsGlobalInstall,
@@ -172,7 +172,7 @@ export function getAgentBaseDir(
     return globalDir;
   }
 
-  return resolveConfiguredPath(agent.skillsDir, baseDir);
+  return resolveProjectSkillsDir(agent.skillsDir, baseDir);
 }
 
 /** Nested skill names when `path` is an agent category dir (e.g. Hermes `<category>/<skill>/SKILL.md`, #1723). Ignores symlinks and skills with a root SKILL.md. */

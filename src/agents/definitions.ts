@@ -1069,7 +1069,7 @@ function applyUserAgent(id: string, entry: UserAgentEntry): void {
   } as AgentSpec;
 }
 
-function resolveProjectSkillsDir(value: string, cwd: string): string {
+export function resolveProjectSkillsDir(value: string, cwd: string): string {
   const home = homedir();
   const expanded = expandHomePrefix(value, home);
   return isAbsolute(expanded) ? resolve(expanded) : join(cwd, expanded);
@@ -1229,7 +1229,7 @@ export function getMigratableLegacySkillsDirs(
 
     for (const id of AGENT_IDS) {
       const spec = AGENT_SPECS[id];
-      activeDirs.add(resolveConfiguredPath(spec.skillsDir, cwd));
+      activeDirs.add(resolveProjectSkillsDir(spec.skillsDir, cwd));
       for (const entry of spec.legacySkillsDirs ?? []) {
         if (entry === 'skills') continue;
         legacyDirs.add(resolve(join(cwd, entry)));
