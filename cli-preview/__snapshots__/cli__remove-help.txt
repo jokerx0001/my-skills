@@ -1,5 +1,5 @@
 
-Usage: skills remove [skills...] [options]
+Usage: my-skills remove [skills...] [options]
 
 Description:
   Remove installed skills from agents. If no skill names are provided,
@@ -18,12 +18,12 @@ Options:
   --all              Remove every installed skill (-y implied). Do not combine with named skills.
 
 Examples:
-  $ skills remove                           # interactive selection
-  $ skills remove my-skill                   # remove specific skill
-  $ skills remove skill1 skill2 -y           # remove multiple skills
-  $ skills remove --global my-skill          # remove from global scope
-  $ skills rm my-skill --agent claude-code   # remove from specific agent
-  $ skills remove --all                      # remove all skills
-  $ skills remove --skill '*' -a cursor      # remove all skills from cursor
+  $ my-skills remove                           # interactive selection
+  $ my-skills remove my-skill                   # remove specific skill
+  $ my-skills remove skill1 skill2 -y           # remove multiple skills
+  $ my-skills remove --global my-skill          # remove from global scope
+  $ my-skills rm my-skill --agent claude-code   # remove from specific agent
+  $ my-skills remove --all                      # remove all skills
+  $ my-skills remove --skill '*' -a cursor      # remove all skills from cursor
 
 Discover more skills at https://skills.sh/

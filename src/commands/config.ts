@@ -21,7 +21,7 @@ import { parseCliArgs, throwFirstError } from './args.ts';
 
 function showConfigHelp(): void {
   console.log(`
-${BOLD}Usage:${RESET} skills config [subcommand] [options]
+${BOLD}Usage:${RESET} my-skills config [subcommand] [options]
 
 ${BOLD}Description:${RESET}
   View, edit, and validate skills CLI YAML configuration.
@@ -68,14 +68,14 @@ ${BOLD}Keys:${RESET}
   wellKnown.maxIndexSize    <size> (e.g. '8MiB', '512KiB', or bytes; max 64MiB)
 
 ${BOLD}Examples:${RESET}
-  ${DIM}$${RESET} skills config
-  ${DIM}$${RESET} skills config set mode copy
-  ${DIM}$${RESET} skills config set -g scope global
-  ${DIM}$${RESET} skills config set agents.default claude-code codex
-  ${DIM}$${RESET} skills config set audit.exclude acme-org/internal-skills
-  ${DIM}$${RESET} skills config get agents.default
-  ${DIM}$${RESET} skills config edit
-  ${DIM}$${RESET} skills config validate
+  ${DIM}$${RESET} my-skills config
+  ${DIM}$${RESET} my-skills config set mode copy
+  ${DIM}$${RESET} my-skills config set -g scope global
+  ${DIM}$${RESET} my-skills config set agents.default claude-code codex
+  ${DIM}$${RESET} my-skills config set audit.exclude acme-org/internal-skills
+  ${DIM}$${RESET} my-skills config get agents.default
+  ${DIM}$${RESET} my-skills config edit
+  ${DIM}$${RESET} my-skills config validate
 `);
 }
 
@@ -347,7 +347,7 @@ async function handleSet(
         console.warn(formatError(diagnostics.SKILLS_UNVERIFIED_COMMIT_AGE()));
       } else {
         console.log(
-          'GitHub verification is required because commit dates can be backdated. Check with `skills config get git.verifiedOnly`.'
+          'GitHub verification is required because commit dates can be backdated. Check with `my-skills config get git.verifiedOnly`.'
         );
       }
     }

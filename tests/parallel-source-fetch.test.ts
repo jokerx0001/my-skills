@@ -61,7 +61,7 @@ const wellKnownSkill: WellKnownSkill = {
   indexEntry: { name: 'gamma', description: 'gamma skill', files: ['SKILL.md'] },
 };
 
-describe('skills install fetches sources in parallel', () => {
+describe('my-skills install fetches sources in parallel', () => {
   let base: string;
   let origCwd: string;
 

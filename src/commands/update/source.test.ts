@@ -202,7 +202,7 @@ describe('buildGitHubCompareUrl', () => {
         'win32'
       )
     ).toEqual({
-      commands: ['npx skills add owner/repo --skill alpha -g -y'],
+      commands: ['npx my-skills add owner/repo --skill alpha -g -y'],
       omitted: [
         { name: 'evil$x&calc' },
         { name: 'safe-local', skillName: 'evil%COMSPEC%' },
@@ -232,7 +232,7 @@ describe('buildGitHubCompareUrl', () => {
         'linux'
       )
     ).toEqual({
-      commands: ['npx skills add owner/repo --skill alpha -g -y'],
+      commands: ['npx my-skills add owner/repo --skill alpha -g -y'],
       omitted: [
         { name: '--no-config' },
         { name: '\x1b[31m--all' },

@@ -670,14 +670,14 @@ async function processStaleSkills(
   return { paths, skipped };
 }
 
-/** Return reason to skip `name` (never shadow `skills add` or foreign paths), or `null`. */
+/** Return reason to skip `name` (never shadow `my-skills add` or foreign paths), or `null`. */
 async function blockedReason(
   name: string,
   agentList: AgentType[],
   entry: LocalSkillLockEntry | undefined,
   cwd: string
 ): Promise<string | null> {
-  if (entry && !isOwnedBySync(entry)) return `installed with \`skills add\` from ${entry.source}`;
+  if (entry && !isOwnedBySync(entry)) return `installed with \`my-skills add\` from ${entry.source}`;
   const { canonicalDir, destinations } = getSkillDestinations(name, agentList, cwd);
   for (const dest of destinations) {
     const reason = await foreignDestReason(dest, canonicalDir, entry, cwd);
@@ -705,7 +705,7 @@ export async function runSync(_args: string[], options: SyncOptions = {}): Promi
     options.yes = true;
     agentDetectedNote(agentResult.agent.name, 'installing');
   } else {
-    p.intro(pc.bgCyan(pc.black(' skills sync ')));
+    p.intro(pc.bgCyan(pc.black(' my-skills sync ')));
   }
 
   const spinner = p.spinner();
@@ -954,7 +954,7 @@ export async function runSync(_args: string[], options: SyncOptions = {}): Promi
     }
   }
 
-  // Conflict order: direct dep > transitive; same-depth collision installs neither; never shadow `skills add` or foreign paths.
+  // Conflict order: direct dep > transitive; same-depth collision installs neither; never shadow `my-skills add` or foreign paths.
   const lockBySanitizedName = new Map(
     Object.entries(localLock.skills).map(([key, entry]) => [sanitizeName(key), entry])
   );

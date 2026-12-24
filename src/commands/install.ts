@@ -94,7 +94,7 @@ function lockedSkillPaths(group: SourceRestoreGroup): string[] | undefined {
 }
 
 /**
- * Select the locked skills a source should install. Exact locked paths win;
+ * Select the locked my-skills a source should install. Exact locked paths win;
  * moved skills relocate by unique source name; missing or ambiguous entries
  * are reported without aborting sibling skills in the same group.
  */
@@ -247,7 +247,7 @@ export async function runInstallFromLock(
     }
     p.log.warn('No project skills found in skills-lock.json');
     p.log.info(
-      `Add project-level skills with ${pc.cyan('npx skills add <package>')} (without ${pc.cyan('-g')})`
+      `Add project-level skills with ${pc.cyan('npx my-skills add <package>')} (without ${pc.cyan('-g')})`
     );
     return;
   }

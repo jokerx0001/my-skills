@@ -1,4 +1,4 @@
-Install with npx skills add <source>
+Install with npx my-skills add <source>
 
 owner/repo@demo 4 installs
 └ https://skills.sh/owner/repo/demo

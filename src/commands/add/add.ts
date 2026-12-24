@@ -169,8 +169,8 @@ export async function runAdd(args: string[], inputOptions: AddOptions = {}): Pro
       exitJson(1, errorText);
     }
     const banner = `${pc.bgRed(pc.white(pc.bold(' ERROR ')))} ${pc.red('Missing required argument: source')}`;
-    const usage = `    ${pc.cyan('npx skills add')} ${pc.yellow('<source>')} ${pc.dim('[options]')}`;
-    const example = `    ${pc.cyan('npx skills add')} ${pc.yellow('vercel-labs/agent-skills')}`;
+    const usage = `    ${pc.cyan('npx my-skills add')} ${pc.yellow('<source>')} ${pc.dim('[options]')}`;
+    const example = `    ${pc.cyan('npx my-skills add')} ${pc.yellow('vercel-labs/agent-skills')}`;
     for (const line of [
       '',
       banner,
@@ -823,7 +823,7 @@ export async function promptForFindSkills(
     if (p.isCancel(install)) return;
     if (!install) {
       p.log.message(
-        pc.dim('You can install it later with: npx skills add vercel-labs/skills@find-skills')
+        pc.dim('You can install it later with: npx my-skills add vercel-labs/skills@find-skills')
       );
       return;
     }
@@ -846,7 +846,7 @@ export async function promptForFindSkills(
       });
     } catch {
       p.log.warn('Failed to install find-skills. You can try again with:');
-      diagnosticDetail(pc.dim('  npx skills add vercel-labs/skills@find-skills -g -y --all'));
+      diagnosticDetail(pc.dim('  npx my-skills add vercel-labs/skills@find-skills -g -y --all'));
     }
   } catch {
     // Don't fail the main installation if prompt fails

@@ -218,7 +218,7 @@ describe('gitignore utilities', () => {
   describe('updateSyncGitignore', () => {
     const knownSkillsDirs = new Set(['.agents/skills', '.claude/skills', '.windsurf/skills']);
 
-    it('preserves entries added outside sync (e.g. skills add --gitignore)', async () => {
+    it('preserves entries added outside sync (e.g. my-skills add --gitignore)', async () => {
       writeFileSync(
         join(testDir, '.gitignore'),
         [

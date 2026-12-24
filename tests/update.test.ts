@@ -243,8 +243,8 @@ describe('Update Cleanup Unit Tests', () => {
       const out = stripAnsi(logSpy.mock.calls.flat().join('\n'));
       logSpy.mockRestore();
       expect(out.match(/(?<=To refresh: ).*/g)).toEqual([
-        'npx skills add owner/repo --skill alpha -y',
-        'npx skills add owner/repo --skill upstream --rename local --copy -y',
+        'npx my-skills add owner/repo --skill alpha -y',
+        'npx my-skills add owner/repo --skill upstream --rename local --copy -y',
       ]);
     });
 
@@ -272,7 +272,7 @@ describe('Update Cleanup Unit Tests', () => {
       const hints = out.match(/(?<=To refresh: ).*/g) ?? [];
       expect(hints).toHaveLength(3);
       for (const hint of hints) {
-        expect(hint).not.toContain('npx skills add');
+        expect(hint).not.toContain('npx my-skills add');
         expect(hint).toContain('reinstall manually');
       }
     });
@@ -924,10 +924,10 @@ describe('Update Cleanup Unit Tests', () => {
 
         const source = shellQuote(entry.sourceUrl);
         expect(out.match(/(?<=To update: ).*/g)).toEqual([
-          `npx skills add ${source} --skill alpha ${shellQuote('Beta Two')} --copy -g -y`,
-          `npx skills add ${source} --skill gamma -g -y`,
-          `npx skills add ${source} --skill upstream --rename local --copy -g -y`,
-          'npx skills add https://github.com/other/repo.git --skill other -g -y',
+          `npx my-skills add ${source} --skill alpha ${shellQuote('Beta Two')} --copy -g -y`,
+          `npx my-skills add ${source} --skill gamma -g -y`,
+          `npx my-skills add ${source} --skill upstream --rename local --copy -g -y`,
+          'npx my-skills add https://github.com/other/repo.git --skill other -g -y',
         ]);
       });
 
@@ -945,7 +945,7 @@ describe('Update Cleanup Unit Tests', () => {
           );
 
           expect(out.match(/(?<=To update: ).*/g)).toEqual([
-            'npx skills add https://github.com/other/repo.git --skill alpha -g -y',
+            'npx my-skills add https://github.com/other/repo.git --skill alpha -g -y',
             'reinstall evil$x&calc, --no-config manually; the source or skill name cannot be safely represented as a command.',
             'reinstall manually; the source or skill name cannot be safely represented as a command.',
           ]);
@@ -1194,7 +1194,7 @@ describe('Update Cleanup Unit Tests', () => {
       vi.mocked(p.confirm).mockResolvedValue(false);
       await promptDeletions('owner/repo', ['skill-b'], false, {}, undefined, '/tmp/repo');
       const output = stripAnsi(logSpy.mock.calls.flat().join('\n'));
-      expect(output).toContain('npx skills update -p --prune');
+      expect(output).toContain('npx my-skills update -p --prune');
       logSpy.mockRestore();
     });
 
@@ -1286,7 +1286,7 @@ describe('Update Cleanup Unit Tests', () => {
       expect(output).toContain(
         '7 new skills available from owner/repo: s1, s2, s3, s4, s5, and 2 more'
       );
-      expect(output).toContain('npx skills update -g --discover');
+      expect(output).toContain('npx my-skills update -g --discover');
       logSpy.mockRestore();
     });
 
@@ -1466,7 +1466,7 @@ describe('Update Cleanup Unit Tests', () => {
       await updateProjectSkills({ yes: true });
       const output = stripAnsi(logSpy.mock.calls.flat().join('\n'));
       expect(output).toContain('1 new skill available from owner/repo: skill-b');
-      expect(output).toContain('npx skills update -p --discover');
+      expect(output).toContain('npx my-skills update -p --discover');
       logSpy.mockRestore();
     });
 

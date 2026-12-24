@@ -516,7 +516,7 @@ describe('installer symlink regression', () => {
     const beta = { name: 'beta', description: 'test', path: betaDir };
 
     try {
-      // Non-explicit multi-skill symlink install (mirrors `skills add <pkg> --all` / `--agent '*'`)
+      // Non-explicit multi-skill symlink install (mirrors `my-skills add <pkg> --all` / `--agent '*'`)
       const results = await installToTargets(
         { skills: [alpha, beta], tempDir: null, blobResult: null },
         [alpha, beta],

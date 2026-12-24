@@ -104,21 +104,21 @@ function unsupportedAgent(agent: AgentType): Diagnostic {
 }
 
 function getUseHelp(): string {
-  return `Usage: skills use <source>[@<skill>] [options]
+  return `Usage: my-skills use <source>[@<skill>] [options]
 
 Generate a prompt for using one skill without installing it.
 
 Options:
   -s, --skill <skill>   Select the skill to use
   -a, --agent <agent>   Start one supported agent interactively (${getUseSupportedAgents().join(', ')})
-  --full-depth          Search nested directories like skills add --full-depth
+  --full-depth          Search nested directories like my-skills add --full-depth
   --bypass-audit        Skip skills.sh security audit checks
   -h, --help            Show this help message
 
 Examples:
-  skills use vercel-labs/agent-skills@web-design-guidelines | claude
-  skills use vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code
-  skills use vercel-labs/agent-skills@web-design-guidelines --agent codex`;
+  my-skills use vercel-labs/agent-skills@web-design-guidelines | claude
+  my-skills use vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code
+  my-skills use vercel-labs/agent-skills@web-design-guidelines --agent codex`;
 }
 
 export function parseUseOptions(args: string[]): ParseUseOptionsResult {
