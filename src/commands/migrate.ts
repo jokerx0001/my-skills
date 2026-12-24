@@ -616,7 +616,7 @@ export async function executeMigrationPlan(plan: MigrationPlan): Promise<Migrati
 
 /**
  * Unlink redundant canonical symlinks in legacy agent directories for specific skill names.
- * Non-destructive: never deletes legacy skill directories. Used by `skills update` and `skills remove`.
+ * Non-destructive: never deletes legacy skill directories. Used by `my-skills update` and `my-skills remove`.
  */
 export async function cleanupLegacySkillDirs(
   skillNames: readonly string[],

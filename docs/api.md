@@ -9,7 +9,7 @@ npm install skills
 ```
 
 ```ts
-import { detectAgents, installSkills, resolveSource } from 'skills';
+import { detectAgents, installSkills, resolveSource } from 'my-skills';
 
 const { agents } = await detectAgents({ cwd });
 
@@ -39,10 +39,10 @@ try {
 | `installSkills(source, opts?)` | Install skills from a source string or `SkillSource` |
 | `listSkills(options?)` | Project and global skills with `status`, `targets`, `lock`, and `metadata` |
 | `removeSkills(names, options?)` | Remove skills by name or lock source (`*` for all lock-tracked skills) |
-| `searchSkills(query, options?)` | Search skills.sh like `skills find` (`source`, `match`, `installs`) |
+| `searchSkills(query, options?)` | Search skills.sh like `my-skills find` (`source`, `match`, `installs`) |
 | `version` | Installed package version |
 
-Sources match `skills add`: GitHub shorthand (`owner/repo`, `owner/repo@skill`), git/HTTPS URLs, well-known endpoints, and local paths (resolved against `cwd`).
+Sources match `my-skills add`: GitHub shorthand (`owner/repo`, `owner/repo@skill`), git/HTTPS URLs, well-known endpoints, and local paths (resolved against `cwd`).
 
 Pass `ref` (branch, tag, or full commit SHA) to pin a git source instead of appending `#ref`. Cloned git sources expose `source.commit` for pin checks. GitHub repos fetched without `ref` may take a snapshot fast path with no commit; pass `ref` when you need `source.commit`.
 
@@ -69,7 +69,7 @@ await installSkills(source, {
 
 ### Installing Under Another Name
 
-`rename` maps source skill names to new names for the folder, lock key, and `SKILL.md` `name`. The lock keeps the original name for `skills update` and restores; `listSkills` exposes it as `renamedFrom`. Unmapped skills keep their names:
+`rename` maps source skill names to new names for the folder, lock key, and `SKILL.md` `name`. The lock keeps the original name for `my-skills update` and restores; `listSkills` exposes it as `renamedFrom`. Unmapped skills keep their names:
 
 ```ts
 await installSkills('shadcn/ui', { skills: ['shadcn'], rename: { shadcn: 'shadcn-ui' } });
@@ -85,7 +85,7 @@ Throws before writing if a key matches zero skills (`SKILLS_NO_MATCHING_SKILLS`)
 
 - **No terminal side effects:** Calls never prompt, print, spin, or exit. Pass `onProgress` for progress and `onWarning` for non-fatal issues (skipped invalid `SKILL.md`, skipped unsafe symlink); omitted handlers discard both.
 - **Whole-call vs. per-target failures:** Fatal setup errors (invalid source, unknown agent/skill, unreadable lock file) throw a diagnostic (see [Errors](#errors)). Per-skill or per-agent errors complete the call and appear in `result.failed`.
-- **Defaults match `skills add -y`:** Without `agents`, `skills` targets the host agent or detected agents. Without `mode`, `skills` symlinks from one shared copy when targets use different directories, and copies otherwise.
+- **Defaults match `my-skills add -y`:** Without `agents`, `skills` targets the host agent or detected agents. Without `mode`, `skills` symlinks from one shared copy when targets use different directories, and copies otherwise.
 - **Lock files:** Installs and removals update `skills-lock.json` (project) or the global lock unless `lockfile: false`. `listSkills()` always returns absolute paths in `lockFiles.project` and `lockFiles.global`, even when a file does not exist or options filter out its scope.
 - **Strict installs:** `duplicates: 'error'` rejects selected skills declared by multiple folders; `symlinks: 'reject'` rejects selected skills containing symlinks. Both throw before writing. A selector matching multiple distinct skills (such as `foo-bar` matching `Foo Bar` and `foo_bar`) always throws `SKILLS_AMBIGUOUS_SKILL_SELECTOR`.
 - **Cancellation:** `signal` checks run between steps (in-flight clones continue). Aborted calls reject with `signal.reason` (an `AbortError` by default).
@@ -95,7 +95,7 @@ Throws before writing if a key matches zero skills (`SKILLS_NO_MATCHING_SKILLS`)
 Every function accepts `config: SkillsConfig`. Precedence: call options > `config` > defaults. `installSkills()` unions `config.exclude` and `options.exclude` (preserving order and deduplicating) and filters matches even when named in `skills`.
 
 ```ts
-import { installSkills, loadConfig, type SkillsConfig } from 'skills';
+import { installSkills, loadConfig, type SkillsConfig } from 'my-skills';
 
 const config: SkillsConfig = {
   scope: 'project', // 'project' | 'global'
@@ -138,7 +138,7 @@ For [Git commit age and verification](commands.md#git-commit-age-and-verificatio
 Errors and warnings are [nostics](https://github.com/antfu/nostics) diagnostics exported as `diagnostics`, shared with the CLI. Each carries a permanent `code` (`SKILLS_*`), a `message`, and optional `fix`. Match one code with `diagnostics.SKILLS_X.is(error)` or any catalog code with `diagnostics.is(error)`:
 
 ```ts
-import { diagnostics, installSkills } from 'skills';
+import { diagnostics, installSkills } from 'my-skills';
 
 try {
   await installSkills(source, options);

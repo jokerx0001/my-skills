@@ -48,12 +48,12 @@ describe('use command', () => {
       const multiple = parseUseOptions(['source', '--agent', 'claude-code', 'codex']);
 
       expect(wildcard.errors.map((e) => e.message)).toEqual([
-        "skills use --agent does not support '*'; specify exactly one agent.",
+        "my-skills use --agent does not support '*'; specify exactly one agent.",
       ]);
       expect(missing.errors.map((e) => e.message)).toEqual(['--agent requires an agent name']);
       expect(invalid.errors.map((e) => e.message)).toEqual(['Invalid agents: not-an-agent']);
       expect(multiple.errors.map((e) => e.message)).toEqual([
-        'skills use --agent accepts exactly one agent.',
+        'my-skills use --agent accepts exactly one agent.',
       ]);
     });
   });

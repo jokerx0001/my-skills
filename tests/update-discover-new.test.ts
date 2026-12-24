@@ -263,7 +263,7 @@ describe('update discovery for tracked Git sources', () => {
     expect(Object.keys(projectLock()).sort()).toEqual(['alpha', 'beta']);
   });
 
-  it('does not guess when tracked skills use different install modes', () => {
+  it('does not guess when tracked my-skills use different install modes', () => {
     skill('gamma');
     commit('gamma');
     expect(cli(['add', url, '--skill', 'alpha', 'gamma', '-a', 'claude-code', '-y']).exitCode).toBe(

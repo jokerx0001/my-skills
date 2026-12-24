@@ -23,7 +23,7 @@ export const cliBannerScenes: readonly PreviewScene[] = [
     id: 'cli/remove-help',
     group: 'cli',
     title: 'Remove Help',
-    description: 'Options and examples shown by `skills rm --help`.',
+    description: 'Options and examples shown by `my-skills rm --help`.',
     columns: 100,
     render: () => captureCli(['rm', '--help'], { columns: 100 }),
   },

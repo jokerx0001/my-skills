@@ -118,33 +118,33 @@
   --version, -v           Show version number
 
 [1mExamples:[0m
-  [38;5;102m$[0m skills add vercel-labs/agent-skills
-  [38;5;102m$[0m skills use vercel-labs/agent-skills@vercel-optimize | claude
-  [38;5;102m$[0m skills use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code
-  [38;5;102m$[0m skills add vercel-labs/agent-skills -g
-  [38;5;102m$[0m skills add vercel-labs/agent-skills --agent claude-code cursor
-  [38;5;102m$[0m skills add vercel-labs/agent-skills --skill pr-review commit
-  [38;5;102m$[0m skills add vercel-labs/agent-skills --json -y  [38;5;102m# JSON output[0m
-  [38;5;102m$[0m skills remove                                  [38;5;102m# interactive remove[0m
-  [38;5;102m$[0m skills remove web-design                       [38;5;102m# remove by name[0m
-  [38;5;102m$[0m skills rm --global frontend-design
-  [38;5;102m$[0m skills list                                    [38;5;102m# list project skills[0m
-  [38;5;102m$[0m skills ls -g                                   [38;5;102m# list global skills[0m
-  [38;5;102m$[0m skills ls -a claude-code                       [38;5;102m# filter by agent[0m
-  [38;5;102m$[0m skills ls --json                               [38;5;102m# JSON output[0m
-  [38;5;102m$[0m skills find                                    [38;5;102m# interactive search[0m
-  [38;5;102m$[0m skills find typescript                         [38;5;102m# search by keyword[0m
-  [38;5;102m$[0m skills find react --owner vercel               [38;5;102m# search within an owner[0m
-  [38;5;102m$[0m skills update
-  [38;5;102m$[0m skills update my-skill                         [38;5;102m# update a single skill[0m
-  [38;5;102m$[0m skills update -g                               [38;5;102m# update global skills only[0m
-  [38;5;102m$[0m skills migrate --dry-run                       [38;5;102m# preview legacy skill migration[0m
-  [38;5;102m$[0m skills migrate -g -y                           [38;5;102m# migrate global legacy skills[0m
-  [38;5;102m$[0m skills install                                 [38;5;102m# restore from skills-lock.json[0m
-  [38;5;102m$[0m skills init my-skill
-  [38;5;102m$[0m skills sync                                    [38;5;102m# sync from node_modules[0m
-  [38;5;102m$[0m skills sync -y                                 [38;5;102m# sync without prompts[0m
-  [38;5;102m$[0m skills config                                  [38;5;102m# show effective configuration[0m
-  [38;5;102m$[0m skills config set -g scope global              [38;5;102m# set global default scope[0m
+  [38;5;102m$[0m my-skills add vercel-labs/agent-skills
+  [38;5;102m$[0m my-skills use vercel-labs/agent-skills@vercel-optimize | claude
+  [38;5;102m$[0m my-skills use vercel-labs/agent-skills --skill vercel-optimize --agent claude-code
+  [38;5;102m$[0m my-skills add vercel-labs/agent-skills -g
+  [38;5;102m$[0m my-skills add vercel-labs/agent-skills --agent claude-code cursor
+  [38;5;102m$[0m my-skills add vercel-labs/agent-skills --skill pr-review commit
+  [38;5;102m$[0m my-skills add vercel-labs/agent-skills --json -y  [38;5;102m# JSON output[0m
+  [38;5;102m$[0m my-skills remove                                  [38;5;102m# interactive remove[0m
+  [38;5;102m$[0m my-skills remove web-design                       [38;5;102m# remove by name[0m
+  [38;5;102m$[0m my-skills rm --global frontend-design
+  [38;5;102m$[0m my-skills list                                    [38;5;102m# list project skills[0m
+  [38;5;102m$[0m my-skills ls -g                                   [38;5;102m# list global skills[0m
+  [38;5;102m$[0m my-skills ls -a claude-code                       [38;5;102m# filter by agent[0m
+  [38;5;102m$[0m my-skills ls --json                               [38;5;102m# JSON output[0m
+  [38;5;102m$[0m my-skills find                                    [38;5;102m# interactive search[0m
+  [38;5;102m$[0m my-skills find typescript                         [38;5;102m# search by keyword[0m
+  [38;5;102m$[0m my-skills find react --owner vercel               [38;5;102m# search within an owner[0m
+  [38;5;102m$[0m my-skills update
+  [38;5;102m$[0m my-skills update my-skill                         [38;5;102m# update a single skill[0m
+  [38;5;102m$[0m my-skills update -g                               [38;5;102m# update global skills only[0m
+  [38;5;102m$[0m my-skills migrate --dry-run                       [38;5;102m# preview legacy skill migration[0m
+  [38;5;102m$[0m my-skills migrate -g -y                           [38;5;102m# migrate global legacy skills[0m
+  [38;5;102m$[0m my-skills install                                 [38;5;102m# restore from skills-lock.json[0m
+  [38;5;102m$[0m my-skills init my-skill
+  [38;5;102m$[0m my-skills sync                                    [38;5;102m# sync from node_modules[0m
+  [38;5;102m$[0m my-skills sync -y                                 [38;5;102m# sync without prompts[0m
+  [38;5;102m$[0m my-skills config                                  [38;5;102m# show effective configuration[0m
+  [38;5;102m$[0m my-skills config set -g scope global              [38;5;102m# set global default scope[0m
 
 Discover more skills at [38;5;145mhttps://skills.sh/[0m

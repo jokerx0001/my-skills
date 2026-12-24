@@ -16,7 +16,7 @@ describe('dist build', () => {
       encoding: 'utf-8',
     });
 
-    expect(result).toContain('skills');
+    expect(result).toContain('my-skills');
 
     // The library entry imports without output or exiting, and exports exactly the public API
     const api = execSync(

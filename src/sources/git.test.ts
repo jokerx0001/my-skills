@@ -391,7 +391,7 @@ describe('git clone fallbacks', () => {
     expect(warning.message).not.toContain('\x1b');
     expect(warning.message).not.toContain('\x07');
     expect(warning.fix).toBe(
-      'Run `skills config set -g git.submodules all` if you trust this repository'
+      'Run `my-skills config set -g git.submodules all` if you trust this repository'
     );
   });
 

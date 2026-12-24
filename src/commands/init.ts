@@ -72,8 +72,8 @@ ${DIM}Next steps:${RESET}
   2. Update the ${TEXT}name${RESET} and ${TEXT}description${RESET} in the frontmatter
 
 ${DIM}Publishing:${RESET}
-  ${DIM}GitHub:${RESET}  Push to a repo, then ${TEXT}npx skills add <owner>/<repo>${RESET}
-  ${DIM}URL:${RESET}     Host the file, then ${TEXT}npx skills add https://example.com/${exampleUrlPath}${RESET}
+  ${DIM}GitHub:${RESET}  Push to a repo, then ${TEXT}npx my-skills add <owner>/<repo>${RESET}
+  ${DIM}URL:${RESET}     Host the file, then ${TEXT}npx my-skills add https://example.com/${exampleUrlPath}${RESET}
 
 Browse existing skills for inspiration at ${TEXT}https://skills.sh/${RESET}
 `
