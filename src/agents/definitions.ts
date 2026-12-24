@@ -1016,7 +1016,12 @@ function readUserAgents(home: string): Record<string, UserAgentEntry> {
 
   const entries: Record<string, UserAgentEntry> = {};
   for (const [id, raw] of Object.entries(value)) {
-    if (!/^[a-z][a-z0-9-]*$/u.test(id) || raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+    if (
+      !/^[a-z][a-z0-9-]*$/u.test(id) ||
+      raw === null ||
+      typeof raw !== 'object' ||
+      Array.isArray(raw)
+    ) {
       warnInvalidUserAgents(path, id, 'an agent object with valid fields');
       continue;
     }
@@ -1028,7 +1033,12 @@ function readUserAgents(home: string): Record<string, UserAgentEntry> {
     const validProject = !hasProject || isPathValue(entry.projectSkillDir);
     const validGlobal = !hasGlobal || isPathValue(entry.globalSkillDir);
     const known = AGENT_SPECS[id as AgentType];
-    if (!validName || !validProject || !validGlobal || (!known && (!hasName || !hasProject || !hasGlobal))) {
+    if (
+      !validName ||
+      !validProject ||
+      !validGlobal ||
+      (!known && (!hasName || !hasProject || !hasGlobal))
+    ) {
       warnInvalidUserAgents(path, id, 'name, projectSkillDir, and globalSkillDir');
       continue;
     }
@@ -1064,7 +1074,8 @@ function applyUserAgent(id: string, entry: UserAgentEntry): void {
       : { globalSkillsDir: globalSkillDir }),
     ...(hasProjectOverride && { configuredProjectSkillsDir: true }),
     ...(hasGlobalOverride && { configuredGlobalSkillsDir: true }),
-    ...(hasProjectOverride && !hasGlobalOverride && { globalReadsCanonical: previouslyReadCanonical }),
+    ...(hasProjectOverride &&
+      !hasGlobalOverride && { globalReadsCanonical: previouslyReadCanonical }),
     detect: current?.detect ?? (() => false),
   } as AgentSpec;
 }

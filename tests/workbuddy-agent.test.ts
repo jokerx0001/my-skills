@@ -70,7 +70,9 @@ describe('packaged WorkBuddy Agent', () => {
         { HOME: home, USERPROFILE: home }
       );
       expect(result.exitCode).toBe(0);
-      expect(existsSync(join(home, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(true);
+      expect(
+        existsSync(join(home, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))
+      ).toBe(true);
     } finally {
       rmSync(project, { recursive: true, force: true });
       rmSync(home, { recursive: true, force: true });
@@ -96,10 +98,11 @@ describe('packaged WorkBuddy Agent', () => {
         })
       );
 
-      const projectResult = runCli(['add', source, '--agent', 'universal', '--copy', '-y'], project, {
-        HOME: home,
-        USERPROFILE: home,
-      });
+      const projectResult = runCli(
+        ['add', source, '--agent', 'universal', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
       expect(projectResult.exitCode).toBe(0);
       expect(existsSync(join(project, '.custom', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
         true
@@ -275,7 +278,9 @@ describe('packaged WorkBuddy Agent', () => {
       );
 
       const env = { HOME: home, USERPROFILE: home };
-      expect(runCli(['add', source, '--agent', 'private-agent', '--copy', '-y'], project, env).exitCode).toBe(0);
+      expect(
+        runCli(['add', source, '--agent', 'private-agent', '--copy', '-y'], project, env).exitCode
+      ).toBe(0);
       const listed = runCli(
         ['list', '--json', '--agent', 'private-agent'],
         project,
@@ -287,7 +292,11 @@ describe('packaged WorkBuddy Agent', () => {
       );
 
       expect(
-        runCli(['remove', 'workbuddy-test', '--agent', 'private-agent', '-y'], project, env).exitCode
+        runCli(
+          ['remove', 'workbuddy-test', '--agent', 'private-agent', '-y'],
+          project,
+          env
+        ).exitCode
       ).toBe(0);
       expect(existsSync(join(projectSkillDir, 'workbuddy-test'))).toBe(false);
       const projectLock = JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')) as {
@@ -296,7 +305,11 @@ describe('packaged WorkBuddy Agent', () => {
       expect(projectLock.skills['workbuddy-test']).toBeUndefined();
 
       expect(
-        runCli(['add', source, '--agent', 'private-agent', '--copy', '--global', '-y'], project, env).exitCode
+        runCli(
+          ['add', source, '--agent', 'private-agent', '--copy', '--global', '-y'],
+          project,
+          env
+        ).exitCode
       ).toBe(0);
       expect(
         runCli(
