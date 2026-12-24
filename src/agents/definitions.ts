@@ -1,5 +1,5 @@
 import { homedir, platform } from 'os';
-import { dirname, join, resolve } from 'path';
+import { dirname, isAbsolute, join, resolve } from 'path';
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { sanitizeName } from '../skills/sanitize.ts';
@@ -979,6 +979,9 @@ function createPackagedAgentSpec(entry: PackagedAgentEntry): AgentSpec {
     displayName: entry.name,
     skillsDir: entry.projectSkillDir,
     globalSkillsDir: ({ home }) => resolveConfiguredPath(entry.globalSkillDir, home),
+    // Packaged agents are explicit installation targets. Their project root
+    // must be created even when a multi-agent install chooses symlink mode.
+    createProjectSkillsDirByDefault: true,
     detect: () => false,
   };
 }
@@ -1053,6 +1056,9 @@ function applyUserAgent(id: string, entry: UserAgentEntry): void {
     ...(current ?? { detect: () => false }),
     displayName: name,
     skillsDir: projectSkillDir,
+    ...(current === undefined || Object.hasOwn(entry, 'projectSkillDir')
+      ? { createProjectSkillsDirByDefault: true }
+      : {}),
     ...(hasGlobalOverride
       ? { globalSkillsDir: ({ home }) => resolveConfiguredPath(globalSkillDir as string, home) }
       : { globalSkillsDir: globalSkillDir }),
@@ -1061,6 +1067,12 @@ function applyUserAgent(id: string, entry: UserAgentEntry): void {
     ...(hasProjectOverride && !hasGlobalOverride && { globalReadsCanonical: previouslyReadCanonical }),
     detect: current?.detect ?? (() => false),
   } as AgentSpec;
+}
+
+function resolveProjectSkillsDir(value: string, cwd: string): string {
+  const home = homedir();
+  const expanded = expandHomePrefix(value, home);
+  return isAbsolute(expanded) ? resolve(expanded) : join(cwd, expanded);
 }
 
 export function resolveConfiguredPath(value: string, base: string): string {
@@ -1294,7 +1306,7 @@ export function getAgentSkillsDirMap(
     }
   } else {
     for (const id of AGENT_IDS) {
-      dirs.set(id, resolveConfiguredPath(AGENT_SPECS[id].skillsDir, cwd));
+      dirs.set(id, resolveProjectSkillsDir(AGENT_SPECS[id].skillsDir, cwd));
     }
   }
   return dirs;
