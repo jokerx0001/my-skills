@@ -742,9 +742,23 @@ export async function installToTargets(
     };
 
     if (placement.mode === 'copy') {
-      await runTargetsByAgentBase(
-        targets.map((target, index) => ({ index, target })),
-        false
+      const byBase = new Map<string, Array<{ index: number; target: InstallTarget }>>();
+      for (let index = 0; index < targets.length; index++) {
+        const target = targets[index]!;
+        const baseKey = getAgentBaseDir(target.agent, placement.global, cwd, target.subagent);
+        const bucket = byBase.get(baseKey);
+        if (bucket) bucket.push({ index, target });
+        else byBase.set(baseKey, [{ index, target }]);
+      }
+      await Promise.all(
+        [...byBase.values()].map(async (bucket) => {
+          let prepared = false;
+          for (const { index, target } of bucket) {
+            const result = await runTargetInstall(skill, target, createAllRoots, prepared);
+            recordResult(index, target, result);
+            if (result.success && !result.skipped) prepared = true;
+          }
+        })
       );
     } else {
       // Prepare each canonical dir once, then link remaining agents in parallel.

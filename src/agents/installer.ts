@@ -384,6 +384,9 @@ async function installForAgent(
 
     if (installMode === 'copy') {
       if (skipAgentDir) return { success: true, path: agentDir, mode: 'copy', ...skipped };
+      if (options.canonicalAlreadyPrepared) {
+        return { success: true, path: agentDir, mode: 'copy', skipped: true };
+      }
       await source.writeTo(agentDir);
       return { success: true, path: agentDir, mode: 'copy' };
     }

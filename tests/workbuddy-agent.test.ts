@@ -77,4 +77,86 @@ describe('packaged WorkBuddy Agent', () => {
       rmSync(source, { recursive: true, force: true });
     }
   });
+
+  it('uses explicit directories when overriding a built-in Universal Agent', () => {
+    const project = mkdtempSync(join(tmpdir(), 'agent-override-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'agent-override-home-'));
+    const source = createSkillSource();
+    try {
+      const configDir = join(home, '.config', 'my-skills');
+      mkdirSync(configDir, { recursive: true });
+      writeFileSync(
+        join(configDir, 'agents.json'),
+        JSON.stringify({
+          universal: {
+            name: 'Universal Override',
+            projectSkillDir: '.custom/skills',
+            globalSkillDir: '.custom-global/skills',
+          },
+        })
+      );
+
+      const projectResult = runCli(['add', source, '--agent', 'universal', '--copy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
+      expect(projectResult.exitCode).toBe(0);
+      expect(existsSync(join(project, '.custom', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+      expect(existsSync(join(project, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
+
+      const globalResult = runCli(
+        ['add', source, '--agent', 'universal', '--copy', '--global', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(globalResult.exitCode).toBe(0);
+      expect(
+        existsSync(join(home, '.custom-global', 'skills', 'workbuddy-test', 'SKILL.md'))
+      ).toBe(true);
+      expect(existsSync(join(home, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
+
+  it('installs once when two configured Agents resolve to one project directory', () => {
+    const project = mkdtempSync(join(tmpdir(), 'agent-shared-project-'));
+    const home = mkdtempSync(join(tmpdir(), 'agent-shared-home-'));
+    const source = createSkillSource();
+    try {
+      const configDir = join(home, '.config', 'my-skills');
+      mkdirSync(configDir, { recursive: true });
+      writeFileSync(
+        join(configDir, 'agents.json'),
+        JSON.stringify({
+          'claude-code': {
+            projectSkillDir: '.shared/skills',
+            globalSkillDir: '.shared-global/skills',
+          },
+          codex: {
+            projectSkillDir: '.shared/skills',
+            globalSkillDir: '.shared-global/skills',
+          },
+        })
+      );
+
+      const result = runCli(
+        ['add', source, '--agent', 'claude-code', 'codex', '--copy', '-y'],
+        project,
+        { HOME: home, USERPROFILE: home }
+      );
+      expect(result.exitCode).toBe(0);
+      expect(existsSync(join(project, '.shared', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+    } finally {
+      rmSync(project, { recursive: true, force: true });
+      rmSync(home, { recursive: true, force: true });
+      rmSync(source, { recursive: true, force: true });
+    }
+  });
 });
