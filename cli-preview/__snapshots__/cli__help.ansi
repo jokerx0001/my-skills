@@ -1,5 +1,5 @@
 
-[1mUsage:[0m skills <command> [options]
+[1mUsage:[0m my-skills <command> [options]
 
 [1mManage Skills:[0m
   add <package>           Add a skill package (alias: a)

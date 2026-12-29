@@ -1,0 +1,22 @@
+
+MY SKILLS
+
+The open agent skills ecosystem
+
+  my-skills add <package>          Add a new skill
+  my-skills use <package>@<skill>  Use a skill without installing
+  my-skills remove                 Remove installed skills
+  my-skills list                   List installed skills
+  my-skills find [query]           Search for skills
+
+  my-skills update                 Update installed skills
+  my-skills migrate                Migrate legacy agent skills to .agents/skills
+
+  my-skills install                Restore from skills-lock.json
+  my-skills init [name]            Create a new skill
+  my-skills sync                   Sync skills from node_modules
+  my-skills config                 View and edit YAML configuration
+
+try: npx my-skills add vercel-labs/agent-skills
+
+Discover more skills at https://skills.sh/

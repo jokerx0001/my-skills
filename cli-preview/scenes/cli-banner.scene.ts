@@ -7,9 +7,17 @@ export const cliBannerScenes: readonly PreviewScene[] = [
     id: 'cli/banner',
     group: 'cli',
     title: 'CLI Banner',
-    description: 'Default `skills` banner with 6-shade 256-color ASCII logo and command overview.',
+    description: 'MY SKILLS logo and command overview.',
     columns: 100,
     render: () => captureCli([], { columns: 100 }),
+  },
+  {
+    id: 'cli/banner-compact',
+    group: 'cli',
+    title: 'Compact CLI Banner',
+    description: 'Single-line MY SKILLS logo in narrow terminals.',
+    columns: 64,
+    render: () => captureCli([], { columns: 64 }),
   },
   {
     id: 'cli/help',

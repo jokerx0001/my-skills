@@ -12,7 +12,7 @@ import {
   securityNote,
   agentDetectedNote,
 } from '../../ui/prompts.ts';
-import { pc } from '../../ui/color.ts';
+import { BRAND_BLUE_BG, pc, RESET } from '../../ui/color.ts';
 import { kebabToTitle } from '../../ui/format.ts';
 import { existsSync } from 'fs';
 import {
@@ -258,7 +258,7 @@ export async function runAdd(args: string[], inputOptions: AddOptions = {}): Pro
   if (agentResult.isAgent) {
     agentDetectedNote(agentResult.agent.name, 'installing');
   } else {
-    p.intro(pc.bgCyan(pc.black(' skills ')));
+    p.intro(`${BRAND_BLUE_BG}${pc.black(' MY SKILLS ')}${RESET}`);
     if (!process.stdin.isTTY) showNonInteractiveTip();
   }
 

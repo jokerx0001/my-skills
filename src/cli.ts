@@ -3,7 +3,7 @@
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { BOLD, DIM, GRAYS, RESET, TEXT } from './ui/color.ts';
+import { BLUES, BOLD, DIM, GRAYS, RESET, TEXT } from './ui/color.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CLI_NAME = 'my-skills';
@@ -29,18 +29,24 @@ async function ensureTelemetry(): Promise<void> {
 }
 
 const LOGO_LINES = [
-  '███████╗██╗  ██╗██╗██╗     ██╗     ███████╗',
-  '██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝',
-  '███████╗█████╔╝ ██║██║     ██║     ███████╗',
-  '╚════██║██╔═██╗ ██║██║     ██║     ╚════██║',
-  '███████║██║  ██╗██║███████╗███████╗███████║',
-  '╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝',
-];
+  ['███╗   ███╗██╗   ██╗', '███████╗██╗  ██╗██╗██╗     ██╗     ███████╗'],
+  ['████╗ ████║╚██╗ ██╔╝', '██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝'],
+  ['██╔████╔██║ ╚████╔╝ ', '███████╗█████╔╝ ██║██║     ██║     ███████╗'],
+  ['██║╚██╔╝██║  ╚██╔╝  ', '╚════██║██╔═██╗ ██║██║     ██║     ╚════██║'],
+  ['██║ ╚═╝ ██║   ██║   ', '███████║██║  ██╗██║███████╗███████╗███████║'],
+  ['╚═╝     ╚═╝   ╚═╝   ', '╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝'],
+] as const;
 
 function showLogo(): void {
   console.log();
-  LOGO_LINES.forEach((line, i) => {
-    console.log(`${GRAYS[i]}${line}${RESET}`);
+  const columns = process.stdout.columns ?? Number(process.env.COLUMNS);
+  const [my, skills] = LOGO_LINES[0];
+  if (columns > 0 && columns < my.length + 3 + skills.length) {
+    console.log(`${BLUES[0]}MY${RESET} ${BOLD}SKILLS${RESET}`);
+    return;
+  }
+  LOGO_LINES.forEach(([prefix, word], i) => {
+    console.log(`${BLUES[i]}${prefix}   ${GRAYS[i]}${word}${RESET}`);
   });
 }
 

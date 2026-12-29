@@ -23,6 +23,16 @@ export const BOLD = sgr('1');
 export const DIM = sgr('38;5;102');
 export const TEXT = sgr('38;5;145');
 export const CYAN = sgr('36');
+const BLUE_SHADES = [
+  '119;152;184',
+  '106;137;168',
+  '92;121;151',
+  '78;104;131',
+  '64;87;111',
+  '51;69;88',
+];
+export const BLUES = BLUE_SHADES.map((rgb) => sgr(`38;2;${rgb}`));
+export const BRAND_BLUE_BG = sgr(`48;2;${BLUE_SHADES[0]}`);
 export const YELLOW = sgr('33');
 
 // 256-color middle grays (lighter -> darker) for the logo gradient

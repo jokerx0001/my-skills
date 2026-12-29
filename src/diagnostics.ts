@@ -627,7 +627,8 @@ export const configDiagnostics = defineDiagnostics({
     },
     SKILLS_CONFIG_KEY_GLOBAL_ONLY: {
       why: (p: { key: string }) => `"${p.key}" can only be set in global config`,
-      fix: (p: { key: string }) => `Run with --global (-g): my-skills config set -g ${p.key} <value>`,
+      fix: (p: { key: string }) =>
+        `Run with --global (-g): my-skills config set -g ${p.key} <value>`,
     },
     SKILLS_CONFIG_UNKNOWN_SET_KEY: {
       why: (p: { key: string; valid: string[] }) => `Unknown config key: ${p.key}`,

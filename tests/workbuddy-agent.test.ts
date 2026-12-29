@@ -59,20 +59,25 @@ describe('packaged WorkBuddy Agent', () => {
     }
   });
 
-  it('installs WorkBuddy skills into the user-level directory', () => {
+  it('installs packaged and built-in Agents into their user-level directories', () => {
     const project = mkdtempSync(join(tmpdir(), 'workbuddy-global-project-'));
     const home = mkdtempSync(join(tmpdir(), 'workbuddy-home-'));
     const source = createSkillSource();
     try {
       const result = runCli(
-        ['add', source, '--agent', 'workbuddy', '--copy', '--global', '-y'],
+        ['add', source, '--agent', 'workbuddy', 'codebuddy', '--copy', '--global', '-y'],
         project,
         { HOME: home, USERPROFILE: home }
       );
       expect(result.exitCode).toBe(0);
-      expect(
-        existsSync(join(home, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))
-      ).toBe(true);
+      expect(existsSync(join(home, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+      expect(existsSync(join(home, '.codebuddy', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+      expect(existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test'))).toBe(false);
+      expect(existsSync(join(project, '.codebuddy', 'skills', 'workbuddy-test'))).toBe(false);
     } finally {
       rmSync(project, { recursive: true, force: true });
       rmSync(home, { recursive: true, force: true });
@@ -84,6 +89,7 @@ describe('packaged WorkBuddy Agent', () => {
     const project = mkdtempSync(join(tmpdir(), 'agent-override-project-'));
     const home = mkdtempSync(join(tmpdir(), 'agent-override-home-'));
     const source = createSkillSource();
+    const absoluteGlobalDir = join(project, 'absolute-global', 'skills');
     try {
       const configDir = join(home, '.config', 'my-skills');
       mkdirSync(configDir, { recursive: true });
@@ -94,6 +100,9 @@ describe('packaged WorkBuddy Agent', () => {
             name: 'Universal Override',
             projectSkillDir: '.custom/skills',
             globalSkillDir: '.custom-global/skills',
+          },
+          workbuddy: {
+            globalSkillDir: absoluteGlobalDir,
           },
         })
       );
@@ -110,14 +119,16 @@ describe('packaged WorkBuddy Agent', () => {
       expect(existsSync(join(project, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
 
       const globalResult = runCli(
-        ['add', source, '--agent', 'universal', '--copy', '--global', '-y'],
+        ['add', source, '--agent', 'universal', 'workbuddy', '--copy', '--global', '-y'],
         project,
         { HOME: home, USERPROFILE: home }
       );
       expect(globalResult.exitCode).toBe(0);
-      expect(
-        existsSync(join(home, '.custom-global', 'skills', 'workbuddy-test', 'SKILL.md'))
-      ).toBe(true);
+      expect(existsSync(join(home, '.custom-global', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
+      expect(existsSync(join(absoluteGlobalDir, 'workbuddy-test', 'SKILL.md'))).toBe(true);
+      expect(existsSync(join(project, '.custom-global', 'skills', 'workbuddy-test'))).toBe(false);
       expect(existsSync(join(home, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
     } finally {
       rmSync(project, { recursive: true, force: true });
@@ -167,18 +178,16 @@ describe('packaged WorkBuddy Agent', () => {
     const home = mkdtempSync(join(tmpdir(), 'workbuddy-list-home-'));
     const source = createSkillSource();
     try {
-      const added = runCli(
-        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const added = runCli(['add', source, '--agent', 'workbuddy', '--copy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(added.exitCode).toBe(0);
 
-      const listed = runCli(
-        ['list', '--json', '--agent', 'workbuddy'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const listed = runCli(['list', '--json', '--agent', 'workbuddy'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(listed.exitCode).toBe(0);
       expect(JSON.parse(listed.stdout)).toContainEqual(
         expect.objectContaining({
@@ -199,18 +208,16 @@ describe('packaged WorkBuddy Agent', () => {
     const home = mkdtempSync(join(tmpdir(), 'workbuddy-remove-home-'));
     const source = createSkillSource();
     try {
-      const added = runCli(
-        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const added = runCli(['add', source, '--agent', 'workbuddy', '--copy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(added.exitCode).toBe(0);
 
-      const removed = runCli(
-        ['remove', 'workbuddy-test', '--agent', 'workbuddy', '-y'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const removed = runCli(['remove', 'workbuddy-test', '--agent', 'workbuddy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(removed.exitCode).toBe(0);
       expect(existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test'))).toBe(false);
       expect(existsSync(join(project, '.agents', 'skills', 'workbuddy-test'))).toBe(false);
@@ -281,22 +288,15 @@ describe('packaged WorkBuddy Agent', () => {
       expect(
         runCli(['add', source, '--agent', 'private-agent', '--copy', '-y'], project, env).exitCode
       ).toBe(0);
-      const listed = runCli(
-        ['list', '--json', '--agent', 'private-agent'],
-        project,
-        env
-      );
+      const listed = runCli(['list', '--json', '--agent', 'private-agent'], project, env);
       expect(listed.exitCode).toBe(0);
       expect(JSON.parse(listed.stdout)).toContainEqual(
         expect.objectContaining({ agentIds: ['private-agent'], agents: ['Private Agent'] })
       );
 
       expect(
-        runCli(
-          ['remove', 'workbuddy-test', '--agent', 'private-agent', '-y'],
-          project,
-          env
-        ).exitCode
+        runCli(['remove', 'workbuddy-test', '--agent', 'private-agent', '-y'], project, env)
+          .exitCode
       ).toBe(0);
       expect(existsSync(join(projectSkillDir, 'workbuddy-test'))).toBe(false);
       const projectLock = JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')) as {
@@ -311,6 +311,9 @@ describe('packaged WorkBuddy Agent', () => {
           env
         ).exitCode
       ).toBe(0);
+      expect(existsSync(join(home, 'private-agent', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
       expect(
         runCli(
           ['remove', 'workbuddy-test', '--agent', 'private-agent', '--global', '-y'],
@@ -337,16 +340,15 @@ describe('packaged WorkBuddy Agent', () => {
     try {
       mkdirSync(join(home, '.config', 'my-skills'), { recursive: true });
       writeFileSync(join(home, '.config', 'my-skills', 'agents.json'), '{ invalid json');
-      const result = runCli(
-        ['add', source, '--agent', 'workbuddy', '--copy', '-y'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const result = runCli(['add', source, '--agent', 'workbuddy', '--copy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(result.exitCode).toBe(0);
       expect(result.stderr).toContain('agents');
-      expect(
-        existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))
-      ).toBe(true);
+      expect(existsSync(join(project, '.workbuddy', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(
+        true
+      );
     } finally {
       rmSync(project, { recursive: true, force: true });
       rmSync(home, { recursive: true, force: true });
@@ -372,11 +374,10 @@ describe('packaged WorkBuddy Agent', () => {
           },
         })
       );
-      const result = runCli(
-        ['add', source, '--agent', 'private', '--copy', '-y'],
-        project,
-        { HOME: home, USERPROFILE: home }
-      );
+      const result = runCli(['add', source, '--agent', 'private', '--copy', '-y'], project, {
+        HOME: home,
+        USERPROFILE: home,
+      });
       expect(result.exitCode).toBe(0);
       expect(result.stderr).toContain('broken');
       expect(existsSync(join(project, '.private', 'skills', 'workbuddy-test', 'SKILL.md'))).toBe(

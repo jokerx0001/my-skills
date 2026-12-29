@@ -1,7 +1,7 @@
 [
   {
     "name": "demo",
-    "path": "~/project/.claude/skills/demo",
+    "path": "/private~/project/.claude/skills/demo",
     "scope": "project",
     "agents": [
       "Claude Code"

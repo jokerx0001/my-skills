@@ -677,7 +677,8 @@ async function blockedReason(
   entry: LocalSkillLockEntry | undefined,
   cwd: string
 ): Promise<string | null> {
-  if (entry && !isOwnedBySync(entry)) return `installed with \`my-skills add\` from ${entry.source}`;
+  if (entry && !isOwnedBySync(entry))
+    return `installed with \`my-skills add\` from ${entry.source}`;
   const { canonicalDir, destinations } = getSkillDestinations(name, agentList, cwd);
   for (const dest of destinations) {
     const reason = await foreignDestReason(dest, canonicalDir, entry, cwd);

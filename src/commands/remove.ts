@@ -633,8 +633,7 @@ export async function removeInstalledSkills(
 
         // Also clean legacy native dirs of universal agents.
         const globalDir = isGlobal ? agent.globalSkillsDir : undefined;
-        const nativeDir =
-          globalDir ?? getAgentBaseDir(agentKey, isGlobal, cwd);
+        const nativeDir = globalDir ?? getAgentBaseDir(agentKey, isGlobal, cwd);
         const pathsToCleanup = new Set([installPath, join(nativeDir, sanitizedName)]);
 
         if (!isGlobal && agent.subagents) {

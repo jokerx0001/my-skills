@@ -16,6 +16,6 @@
 [31m■[0m  [31mFailed to install 1[0m
 [90m│[0m  [31m✗[0m web-design-guidelines → Kilo Code: [2mEACCES: permission denied, mkdir .kilocode/skills[0m
 [90m│[0m
-[34m●[0m  2 installed skills have updates available. Run [36mskills update[0m to refresh.
+[34m●[0m  2 installed skills have updates available. Run [36mmy-skills update[0m to refresh.
 [90m│[0m
 [90m└[0m  [32mDone![0m[2m Review skills before use; they run with full agent permissions.[0m
