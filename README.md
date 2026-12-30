@@ -1,6 +1,36 @@
 # my-skills
 
-CLI for the open agent skills ecosystem. Discover reusable agent instructions at [skills.sh](https://skills.sh).
+**Add your own agent to the skills CLI with a single JSON entry.**
+
+`my-skills` is a fork of [Vercel's skills CLI](https://github.com/vercel-labs/skills) that lets you add installation targets through configuration. If your team's agent has its own skill directories, you can start using it right away without waiting for upstream support or rebuilding the CLI.
+
+## Add a custom agent
+
+Suppose your team's agent reads skills from `.team-agent/skills` in each project and `~/.team-agent/skills` for your user account. Add this entry to `~/.config/my-skills/agents.json`, creating the file if needed.
+
+```json
+{
+  "team-agent": {
+    "name": "Team Agent",
+    "projectSkillDir": ".team-agent/skills",
+    "globalSkillDir": ".team-agent/skills"
+  }
+}
+```
+
+The CLI resolves `projectSkillDir` relative to the current project and `globalSkillDir` relative to your home directory. To install a local skill for this agent, run the following command from your project directory.
+
+```bash
+npx my-skills add ./my-skill --agent team-agent
+```
+
+Append `-g` to install the skill for your user account. You can then list, update, and remove skills with the usual CLI commands.
+
+The same file lets you override an existing agent's display name or directories. Use its agent ID and include only the fields you want to change.
+
+This fork ships with [WorkBuddy](agents.json) configured as an installation target. Use `--agent workbuddy` to select it directly.
+
+## Built-in agents
 
 <!-- agent-list:start -->
 Supports **OpenCode**, **Claude Code**, **Codex**, **Cursor**, and [74 more](docs/agents.md).
