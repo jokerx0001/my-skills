@@ -11,7 +11,7 @@
 ■  [SKILLS_GIT_AUTH_FAILED] Could not access https://github.com/acme/private-skills.git.
 │    - Check the repository URL. The repository may have been renamed or deleted.
 │    - For private repos, ensure you have access
-│    - Retry with SSH: npx @jokerx0001/my-skills add git@github.com:acme/private-skills.git
+│    - Retry with SSH: npx @jokerx001/my-skills add git@github.com:acme/private-skills.git
 │    - Check access with: gh auth status -h github.com or ssh -T git@github.com
 │
 └  [SKILLS_INVALID_AGENTS] Invalid agents: claud

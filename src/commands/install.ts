@@ -247,7 +247,7 @@ export async function runInstallFromLock(
     }
     p.log.warn('No project skills found in skills-lock.json');
     p.log.info(
-      `Add project-level skills with ${pc.cyan('npx @jokerx0001/my-skills add <package>')} (without ${pc.cyan('-g')})`
+      `Add project-level skills with ${pc.cyan('npx @jokerx001/my-skills add <package>')} (without ${pc.cyan('-g')})`
     );
     return;
   }

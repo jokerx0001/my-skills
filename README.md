@@ -21,7 +21,7 @@ Suppose your team's agent reads skills from `.team-agent/skills` in each project
 The CLI resolves `projectSkillDir` relative to the current project and `globalSkillDir` relative to your home directory. To install a local skill for this agent, run the following command from your project directory.
 
 ```bash
-npx @jokerx0001/my-skills add ./my-skill --agent team-agent
+npx @jokerx001/my-skills add ./my-skill --agent team-agent
 ```
 
 Append `-g` to install the skill for your user account. You can then list, update, and remove skills with the usual CLI commands.
@@ -38,9 +38,9 @@ Supports **OpenCode**, **Claude Code**, **Codex**, **Cursor**, and [74 more](doc
 
 <p>
   <a href="https://vercel.com/labs#labs-products"><img alt="Vercel Labs Product" src="https://img.shields.io/badge/LABS-PRODUCT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/@jokerx0001/my-skills"><img alt="npm version: @jokerx0001/my-skills" src="https://img.shields.io/npm/v/@jokerx0001/my-skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://www.npmjs.com/package/@jokerx001/my-skills"><img alt="npm version: @jokerx001/my-skills" src="https://img.shields.io/npm/v/@jokerx001/my-skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
   <a href="https://github.com/jokerx0001/my-skills/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/jokerx0001/my-skills.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/@jokerx0001/my-skills"><img alt="npm downloads per month: @jokerx0001/my-skills" src="https://img.shields.io/npm/dm/@jokerx0001/my-skills.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
+  <a href="https://www.npmjs.com/package/@jokerx001/my-skills"><img alt="npm downloads per month: @jokerx001/my-skills" src="https://img.shields.io/npm/dm/@jokerx001/my-skills.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
   <a href="https://skills.sh/vercel-labs/skills"><img alt="skills.sh" src="https://skills.sh/b/vercel-labs/skills?style=for-the-badge" height="28"></a>
 </p>
 
@@ -50,44 +50,44 @@ Requires Node.js >= 22.20. Install to the current project by default; pass `-g` 
 
 ```bash
 # Add skills from a repo (interactive)
-npx @jokerx0001/my-skills add vercel-labs/agent-skills
+npx @jokerx001/my-skills add vercel-labs/agent-skills
 
 # Target one skill and agent
-npx @jokerx0001/my-skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
+npx @jokerx001/my-skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
 
 # Search skills.sh
-npx @jokerx0001/my-skills find
+npx @jokerx001/my-skills find
 
 # Run one skill without installing (omit --agent to print the prompt)
-npx @jokerx0001/my-skills use vercel-labs/agent-skills@web-design-guidelines --agent claude-code
+npx @jokerx001/my-skills use vercel-labs/agent-skills@web-design-guidelines --agent claude-code
 
 # Sync skills bundled in npm dependencies and package.json
-npx @jokerx0001/my-skills sync -y
+npx @jokerx001/my-skills sync -y
 
 # Restore project skills from skills-lock.json
-npx @jokerx0001/my-skills install
+npx @jokerx001/my-skills install
 
 # Scaffold a new SKILL.md
-npx @jokerx0001/my-skills init my-skill
+npx @jokerx001/my-skills init my-skill
 ```
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| [`npx @jokerx0001/my-skills add <source>`](docs/commands.md#my-skills-add) | Install skills from git repos, URLs, or local paths |
-| [`npx @jokerx0001/my-skills find [query]`](docs/commands.md#my-skills-find) | Search for skills |
-| [`npx @jokerx0001/my-skills install`](docs/commands.md#my-skills-install) | Restore skills from `skills-lock.json` |
-| [`npx @jokerx0001/my-skills sync`](docs/commands.md#my-skills-sync) | Sync skills from npm packages and `package.json` |
-| [`npx @jokerx0001/my-skills list`](docs/commands.md#my-skills-list) | List installed skills |
-| [`npx @jokerx0001/my-skills use <source>@<skill>`](docs/commands.md#my-skills-use) | Run one skill without installing |
-| [`npx @jokerx0001/my-skills check`](docs/commands.md#my-skills-check) | Check for updates and local changes |
-| [`npx @jokerx0001/my-skills update [skills...]`](docs/commands.md#my-skills-update) | Update installed skills |
-| [`npx @jokerx0001/my-skills remove [skills...]`](docs/commands.md#my-skills-remove) | Remove installed skills |
-| [`npx @jokerx0001/my-skills init [name]`](docs/commands.md#my-skills-init) | Create a `SKILL.md` template |
-| [`npx @jokerx0001/my-skills config`](docs/commands.md#my-skills-config) | View, edit, and validate YAML config |
+| [`npx @jokerx001/my-skills add <source>`](docs/commands.md#my-skills-add) | Install skills from git repos, URLs, or local paths |
+| [`npx @jokerx001/my-skills find [query]`](docs/commands.md#my-skills-find) | Search for skills |
+| [`npx @jokerx001/my-skills install`](docs/commands.md#my-skills-install) | Restore skills from `skills-lock.json` |
+| [`npx @jokerx001/my-skills sync`](docs/commands.md#my-skills-sync) | Sync skills from npm packages and `package.json` |
+| [`npx @jokerx001/my-skills list`](docs/commands.md#my-skills-list) | List installed skills |
+| [`npx @jokerx001/my-skills use <source>@<skill>`](docs/commands.md#my-skills-use) | Run one skill without installing |
+| [`npx @jokerx001/my-skills check`](docs/commands.md#my-skills-check) | Check for updates and local changes |
+| [`npx @jokerx001/my-skills update [skills...]`](docs/commands.md#my-skills-update) | Update installed skills |
+| [`npx @jokerx001/my-skills remove [skills...]`](docs/commands.md#my-skills-remove) | Remove installed skills |
+| [`npx @jokerx001/my-skills init [name]`](docs/commands.md#my-skills-init) | Create a `SKILL.md` template |
+| [`npx @jokerx001/my-skills config`](docs/commands.md#my-skills-config) | View, edit, and validate YAML config |
 
-Run `npx @jokerx0001/my-skills --help` or read the [CLI reference](docs/commands.md) for all flags and source formats.
+Run `npx @jokerx001/my-skills --help` or read the [CLI reference](docs/commands.md) for all flags and source formats.
 
 ## Lock File Content Hash
 
@@ -122,7 +122,7 @@ Reading a v1 lock upgrades it offline: installed skills matching their v1 hash r
 - [Supported agents](docs/agents.md): agent IDs, skill directories, and feature matrix
 - [Creating skills](docs/creating-skills.md): `SKILL.md` frontmatter, discovery paths, and plugin manifests
 - [Troubleshooting and configuration](docs/troubleshooting.md): common fixes, env vars, submodules, and telemetry
-- [Programmatic API](docs/api.md): library entry (`import { installSkills } from '@jokerx0001/my-skills'`)
+- [Programmatic API](docs/api.md): library entry (`import { installSkills } from '@jokerx001/my-skills'`)
 
 ## Telemetry
 

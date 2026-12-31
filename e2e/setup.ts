@@ -11,7 +11,7 @@ declare module 'vitest' {
     e2eRoot: string;
     /** Absolute path to the installed package's bin script (run with `node`). */
     skillsBin: string;
-    /** Directory the package was installed into (`<dir>/node_modules/@jokerx0001/my-skills`). */
+    /** Directory the package was installed into (`<dir>/node_modules/@jokerx001/my-skills`). */
     installDir: string;
     /** The packed tarball, or null when SKILLS_E2E_PACKAGE points at a registry spec. */
     tarball: string | null;
@@ -61,7 +61,7 @@ export default async function setup(project: TestProject) {
     cleanEnv({ HOME: npmHome, USERPROFILE: npmHome, npm_config_cache: npmCache })
   );
 
-  const pkgDir = join(installDir, 'node_modules', '@jokerx0001/my-skills');
+  const pkgDir = join(installDir, 'node_modules', '@jokerx001/my-skills');
   const pkg = JSON.parse(await readFile(join(pkgDir, 'package.json'), 'utf8')) as {
     bin: Record<string, string>;
   };

@@ -10,8 +10,8 @@ const repoPkg = JSON.parse(
 ) as { name: string; version: string; dependencies: Record<string, string> };
 
 describe('packed package', () => {
-  it('uses the @jokerx0001/my-skills package name and my-skills command', () => {
-    expect(repoPkg.name).toBe('@jokerx0001/my-skills');
+  it('uses the @jokerx001/my-skills package name and my-skills command', () => {
+    expect(repoPkg.name).toBe('@jokerx001/my-skills');
   });
 
   it.skipIf(!inject('tarball'))('ships only the published files', async () => {
@@ -43,9 +43,9 @@ describe('packed package', () => {
   });
 
   it('exposes the programmatic API through the exports map', async () => {
-    // Resolve `@jokerx0001/my-skills` the way a consumer would: a script in the install prefix.
+    // Resolve `@jokerx001/my-skills` the way a consumer would: a script in the install prefix.
     const script = [
-      "const api = await import('@jokerx0001/my-skills');",
+      "const api = await import('@jokerx001/my-skills');",
       'console.log(JSON.stringify({',
       '  exports: Object.keys(api).sort(),',
       "  agent: api.getSupportedAgents().some((a) => a.id === 'claude-code'),",
@@ -79,7 +79,7 @@ describe('packed package', () => {
       [
         '--input-type=module',
         '-e',
-        "import { fileURLToPath } from 'node:url'; console.log(fileURLToPath(import.meta.resolve('@jokerx0001/my-skills/bin/cli.mjs', import.meta.url)));",
+        "import { fileURLToPath } from 'node:url'; console.log(fileURLToPath(import.meta.resolve('@jokerx001/my-skills/bin/cli.mjs', import.meta.url)));",
       ],
       { cwd: inject('installDir'), env: cleanEnv() }
     );
