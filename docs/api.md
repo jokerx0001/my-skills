@@ -9,7 +9,7 @@ npm install skills
 ```
 
 ```ts
-import { detectAgents, installSkills, resolveSource } from 'my-skills';
+import { detectAgents, installSkills, resolveSource } from '@jokerx0001/my-skills';
 
 const { agents } = await detectAgents({ cwd });
 
@@ -95,7 +95,7 @@ Throws before writing if a key matches zero skills (`SKILLS_NO_MATCHING_SKILLS`)
 Every function accepts `config: SkillsConfig`. Precedence: call options > `config` > defaults. `installSkills()` unions `config.exclude` and `options.exclude` (preserving order and deduplicating) and filters matches even when named in `skills`.
 
 ```ts
-import { installSkills, loadConfig, type SkillsConfig } from 'my-skills';
+import { installSkills, loadConfig, type SkillsConfig } from '@jokerx0001/my-skills';
 
 const config: SkillsConfig = {
   scope: 'project', // 'project' | 'global'
@@ -138,7 +138,7 @@ For [Git commit age and verification](commands.md#git-commit-age-and-verificatio
 Errors and warnings are [nostics](https://github.com/antfu/nostics) diagnostics exported as `diagnostics`, shared with the CLI. Each carries a permanent `code` (`SKILLS_*`), a `message`, and optional `fix`. Match one code with `diagnostics.SKILLS_X.is(error)` or any catalog code with `diagnostics.is(error)`:
 
 ```ts
-import { diagnostics, installSkills } from 'my-skills';
+import { diagnostics, installSkills } from '@jokerx0001/my-skills';
 
 try {
   await installSkills(source, options);

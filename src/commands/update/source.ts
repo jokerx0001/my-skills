@@ -236,7 +236,7 @@ export function buildReinstallCommands(
     if (quotedSkills.length === 0) continue;
     commands.push(
       [
-        'npx my-skills add',
+        'npx @jokerx0001/my-skills add',
         quotedSource,
         '--skill',
         ...quotedSkills,

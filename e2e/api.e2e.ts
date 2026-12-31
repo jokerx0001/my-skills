@@ -6,7 +6,7 @@ import { describe, expect, inject, it } from 'vitest';
 import { Sandbox, entries, isSymlink, readSkill, type JsonListEntry } from './sandbox.ts';
 
 /**
- * The programmatic API as a consumer sees it: `import ... from 'my-skills'` from the
+ * The programmatic API as a consumer sees it: `import ... from '@jokerx0001/my-skills'` from the
  * installed tarball, run against live sources. Each call runs in its own child
  * process with the sandbox HOME (see Sandbox.api). Unit coverage of the options
  * lives in tests/api.test.ts; this suite checks the packaged entry, real fetches,
@@ -295,8 +295,8 @@ describe('programmatic API', () => {
     await writeFile(
       join(dir, 'consumer.ts'),
       [
-        "import { diagnostics, installSkills, listSkills, resolveSource, version } from 'my-skills';",
-        "import type { InstallResult, SkillsConfig, SkillSource } from 'my-skills';",
+        "import { diagnostics, installSkills, listSkills, resolveSource, version } from '@jokerx0001/my-skills';",
+        "import type { InstallResult, SkillsConfig, SkillSource } from '@jokerx0001/my-skills';",
         '',
         "const config: SkillsConfig = { scope: 'project', agents: { include: ['codex'] } };",
         'export async function run(cwd: string): Promise<string> {',

@@ -2,7 +2,7 @@
 
 [README](../README.md)
 
-Run `npx my-skills init my-skill` to scaffold a skill directory containing a `SKILL.md` file with YAML frontmatter:
+Run `npx @jokerx0001/my-skills init my-skill` to scaffold a skill directory containing a `SKILL.md` file with YAML frontmatter:
 
 ```markdown
 ---
@@ -46,7 +46,7 @@ metadata:
 
 ## Skill Discovery
 
-`skills` walks each container directory below up to 3 levels deep, covering flat (`skills/<name>/SKILL.md`) and 1- or 2-level catalog layouts (`skills/<category>/<name>/SKILL.md`, `skills/<category>/<category>/<name>/SKILL.md`). A shallower `SKILL.md` shadows nested ones. Pass `--full-depth` to search outside container directories (such as `examples/` or `tests/`). Passing a container path (`npx my-skills add ./skills`) walks it with the same depth rules. When standard locations yield no skills, `skills` runs a recursive fallback search.
+`skills` walks each container directory below up to 3 levels deep, covering flat (`skills/<name>/SKILL.md`) and 1- or 2-level catalog layouts (`skills/<category>/<name>/SKILL.md`, `skills/<category>/<category>/<name>/SKILL.md`). A shallower `SKILL.md` shadows nested ones. Pass `--full-depth` to search outside container directories (such as `examples/` or `tests/`). Passing a container path (`npx @jokerx0001/my-skills add ./skills`) walks it with the same depth rules. When standard locations yield no skills, `skills` runs a recursive fallback search.
 
 <!-- skill-discovery:start -->
 - Root directory (if it contains `SKILL.md`)

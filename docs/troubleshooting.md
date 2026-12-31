@@ -15,8 +15,8 @@ Verify the repository contains `SKILL.md` files with both `name` and `descriptio
 1. From your project directory, check both scopes for your agent. For Claude Code, run:
 
    ```bash
-   npx my-skills list -p -a claude-code  # Project
-   npx my-skills list -g -a claude-code  # Global
+   npx @jokerx0001/my-skills list -p -a claude-code  # Project
+   npx @jokerx0001/my-skills list -g -a claude-code  # Global
    ```
 
 2. Check the listed path and the `name` and `description` in the YAML frontmatter of `SKILL.md`. Only rerun `my-skills add` with `-a claude-code` if the skill is missing from the intended scope. Include `-g` for a global install.
@@ -33,7 +33,7 @@ Confirm write access to the target directory.
 `skills` caps well-known `index.json` responses at 1 MiB by default. Raise the limit up to 64 MiB with `wellKnown.maxIndexSize` in local or global YAML config:
 
 ```bash
-npx my-skills config set wellKnown.maxIndexSize 8MiB
+npx @jokerx0001/my-skills config set wellKnown.maxIndexSize 8MiB
 ```
 
 ## Environment Variables
@@ -51,7 +51,7 @@ npx my-skills config set wellKnown.maxIndexSize 8MiB
 | `CI_JOB_TOKEN` | Fallback GitLab CI job token for authenticated HTTPS clones (`gitlab.com` or `CI_SERVER_URL`) |
 
 ```bash
-INSTALL_INTERNAL_SKILLS=1 npx my-skills add vercel-labs/agent-skills --list
+INSTALL_INTERNAL_SKILLS=1 npx @jokerx0001/my-skills add vercel-labs/agent-skills --list
 ```
 
 ## Git Submodules
@@ -61,7 +61,7 @@ INSTALL_INTERNAL_SKILLS=1 npx my-skills add vercel-labs/agent-skills --list
 To allow cross-host submodules from trusted repositories, set `git.submodules: all` in global config (`~/.config/skills/config.yaml`):
 
 ```bash
-npx my-skills config set -g git.submodules all
+npx @jokerx0001/my-skills config set -g git.submodules all
 ```
 
 `skills` ignores `git` keys in project `skills.config.yaml`.

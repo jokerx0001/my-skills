@@ -533,7 +533,7 @@ export const gitCloneDiagnostics = defineDiagnostics({
         `  - Check the repository URL. The repository may have been renamed or deleted.\n` +
         `  - For private repos, ensure you have access\n` +
         (p.sshUrl
-          ? `  - Retry with SSH: npx my-skills add ${p.sshUrl}\n` +
+          ? `  - Retry with SSH: npx @jokerx0001/my-skills add ${p.sshUrl}\n` +
             `  - Check access with: gh auth status -h ${p.host} or ssh -T git@${p.host}`
           : `  - For SSH: Check your keys with 'ssh -T git@github.com'\n` +
             `  - For HTTPS: Run 'gh auth login' or configure git credentials`),
@@ -543,7 +543,7 @@ export const gitCloneDiagnostics = defineDiagnostics({
         `GitHub blocked HTTPS access to ${p.url} because the organization enforces SAML SSO.\n` +
         `  skills tried your existing git credentials and available fallbacks, but none succeeded.\n` +
         `  - Re-authorize your GitHub credentials/app for that org's SSO policy\n` +
-        `  - Or rerun with SSH: npx my-skills add ${p.sshUrl}\n` +
+        `  - Or rerun with SSH: npx @jokerx0001/my-skills add ${p.sshUrl}\n` +
         `  - Verify access with: gh auth status -h ${p.host} or ssh -T git@${p.host}`,
     },
     SKILLS_GIT_CLONE_FAILED: {

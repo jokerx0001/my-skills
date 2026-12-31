@@ -1,5 +1,5 @@
 {
-  "name": "my-skills",
+  "name": "@jokerx0001/my-skills",
   "version": "1.12.2",
   "description": "The open agent skills ecosystem",
   "type": "module",
@@ -139,14 +139,17 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vercel-labs/skills.git"
+    "url": "git+https://github.com/jokerx0001/my-skills.git"
   },
-  "homepage": "https://github.com/vercel-labs/skills#readme",
+  "homepage": "https://github.com/jokerx0001/my-skills#readme",
   "bugs": {
-    "url": "https://github.com/vercel-labs/skills/issues"
+    "url": "https://github.com/jokerx0001/my-skills/issues"
   },
-  "author": "",
+  "author": "joker <joker001@outlook.com>",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@clack/prompts": "^1.9.0",
     "@resvg/resvg-js": "^2.6.2",
